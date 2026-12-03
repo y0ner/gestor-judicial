@@ -93,7 +93,7 @@ def listar_archivos_pdf_logic(config, nombre_juzgado):
 
 def extraer_radicados_de_texto(texto):
     """Extrae radicados continuos o agrupados de 23 dígitos sin unir números distintos."""
-    texto_unido = re.sub(r"(?<=\d)-\s*\n\s*(?=\d)", "-", texto)
+    texto_unido = re.sub(r"(\b\d+(?:-\d+)*-\d*)\s*\n\s*(\d+(?:-\d+)+)", r"\1\2", texto)
     radicados = set(_PATRON_RADICADO_CONTINUO.findall(texto_unido))
     for linea in texto_unido.splitlines():
         for patron in (_PATRON_RADICADO_AGRUPADO, _PATRON_RADICADO_SEPARADORES):
