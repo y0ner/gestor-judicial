@@ -171,7 +171,10 @@ class ClienteDoble:
 def _almacen_autenticado(doble=None):
     doble = doble or ClienteDoble()
     almacen = SupabaseAlmacen("https://ejemplo.invalid", "clave-anon-prueba", cliente=doble)
+    doble.programar("miembros", [{"user_id": "00000000-0000-0000-0000-000000000001"}])
     almacen.iniciar_sesion("abogado@ejemplo.invalid", "clave-secreta-123")
+    # La verificación de membresía no cuenta para las pruebas de cada operación.
+    doble.consultas.clear()
     return almacen, doble
 
 
@@ -261,6 +264,30 @@ def test_credenciales_malas_lanzan_credenciales_invalidas(error_auth):
 
     assert almacen.sesion_activa() is False
     assert almacen.usuario_actual() is None
+
+
+def test_usuario_que_no_es_miembro_no_entra():
+    doble = ClienteDoble()
+    doble.programar("miembros", [])
+    almacen = SupabaseAlmacen("https://ejemplo.invalid", "clave-anon-prueba", cliente=doble)
+
+    with pytest.raises(CredencialesInvalidas, match="no tiene acceso"):
+        almacen.iniciar_sesion("intruso@ejemplo.invalid", "clave-correcta")
+
+    assert almacen.sesion_activa() is False
+    assert [c[0] for c in doble.auth.llamadas] == ["sign_in_with_password", "sign_out"]
+    assert doble.consultas[0].tabla == "miembros"
+
+
+def test_fallo_de_red_al_verificar_membresia_lanza_error_de_conexion():
+    doble = ClienteDoble()
+    doble.programar("miembros", httpx.ConnectError("sin conexion"))
+    almacen = SupabaseAlmacen("https://ejemplo.invalid", "clave-anon-prueba", cliente=doble)
+
+    with pytest.raises(ErrorDeConexion):
+        almacen.iniciar_sesion("abogado@ejemplo.invalid", "clave")
+
+    assert almacen.sesion_activa() is False
 
 
 def test_httpx_connect_error_lanza_error_de_conexion():

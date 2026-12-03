@@ -26,8 +26,9 @@ def iniciar_sesion_impl(email, password):
         raise ValueError("Escribe tu correo y tu contraseña.")
     try:
         almacen().iniciar_sesion(email, password)
-    except CredencialesInvalidas:
-        return {"success": False, "error": "credenciales", "message": "Correo o contraseña incorrectos."}
+    except CredencialesInvalidas as e:
+        mensaje = str(e) or "Correo o contraseña incorrectos."
+        return {"success": False, "error": "credenciales", "message": mensaje}
     clear_cache()
     return {"success": True, "message": "Sesión iniciada."}
 

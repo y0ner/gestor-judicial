@@ -158,9 +158,38 @@ class SupabaseAlmacen(Almacen):
 
         usuario = getattr(respuesta, "user", None) or getattr(sesion, "user", None)
         correo = getattr(usuario, "email", None) or email
+        self._verificar_membresia()
         with self._candado_sesion:
             self._sesion = sesion
             self._usuario = correo
+
+    def _verificar_membresia(self):
+        """Comprueba que el usuario recién autenticado esté en ``miembros``.
+
+        La política de ``miembros`` solo deja ver la fila propia: si no llega ninguna, el
+        usuario existe en Auth pero el administrador no le dio acceso. Sin esta comprobación
+        entraría a una aplicación vacía que rechaza cada escritura.
+        """
+        try:
+            resp = self._cliente.table("miembros").select("user_id").limit(1).execute()
+        except httpx.RequestError as e:
+            self._cerrar_sesion_remota()
+            raise ErrorDeConexion(f"No se pudo verificar el acceso en Supabase: {e}") from e
+        except PostgrestAPIError as e:
+            self._cerrar_sesion_remota()
+            raise ErrorDeConexion(f"No se pudo verificar el acceso en Supabase: {e}") from e
+        if not resp.data:
+            self._cerrar_sesion_remota()
+            raise CredencialesInvalidas(
+                "Tu usuario no tiene acceso a esta base de datos. "
+                "Pide al administrador que te agregue."
+            )
+
+    def _cerrar_sesion_remota(self):
+        try:
+            self._cliente.auth.sign_out()
+        except (AuthError, httpx.RequestError) as e:
+            print(f"Advertencia al cerrar sesión en Supabase: {e}")
 
     def cerrar_sesion(self):
         """Cierra la sesión actual en Supabase Auth y limpia el estado local."""
