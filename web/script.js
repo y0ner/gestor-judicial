@@ -103,10 +103,19 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // Carga inicial de la aplicación
-    cargarArchivosPDF();
-    precargarDatosPesados(); // ¡NUEVA MEJORA DE VELOCIDAD!
+    iniciarApp();
 });
+
+/**
+ * Carga inicial de la aplicación: juzgados de la configuración, PDF del primero y
+ * precarga de todos los datos en segundo plano.
+ */
+async function iniciarApp() {
+    const config = await eel.get_config()();
+    poblarSelectoresJuzgados(config);
+    cargarArchivosPDF();
+    precargarDatosPesados();
+}
 
 function setupEventListeners() {
     // VISTA LISTADO DE PROCESOS

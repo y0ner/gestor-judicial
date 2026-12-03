@@ -116,8 +116,7 @@
                         <label for="selector-juzgado">Seleccione un juzgado y una acción:</label>
                         <div class="input-con-boton principal-input-boton">
                             <select id="selector-juzgado">
-                                <option value="Juzgado 01 de Familia">Juzgado 01 de Familia</option>
-                                <option value="Juzgado 02 de Familia">Juzgado 02 de Familia</option>
+                                <!-- Se llena con los juzgados de config.json (poblarSelectoresJuzgados). -->
                             </select>
                             <button id="btn-web-search" class="btn btn-primary" onclick="iniciarBusquedaWeb()"
                                 title="Iniciar búsqueda automática en la web del juzgado">
@@ -148,8 +147,7 @@
                     <div class="filtro-juzgados">
                         <select id="filtro-juzgado" class="select-filtro" onchange="filtrarPorJuzgado(this.value)">
                             <option value="todos">Todos los juzgados</option>
-                            <option value="001">Juzgado 001</option>
-                            <option value="002">Juzgado 002</option>
+
                         </select>
                     </div>
                 </div>

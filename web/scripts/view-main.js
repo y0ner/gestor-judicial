@@ -5,6 +5,25 @@
 // para la vista "Principal".
 
 /**
+ * Llena el selector de juzgados (vista Principal) y el filtro del historial con los
+ * juzgados definidos en config.json.
+ * @param {object} config - La configuración devuelta por get_config().
+ */
+function poblarSelectoresJuzgados(config) {
+    const juzgados = Object.keys((config && config.juzgados) || {});
+    const selector = document.getElementById('selector-juzgado');
+    if (selector) {
+        selector.innerHTML = '';
+        juzgados.forEach(nombre => selector.add(new Option(nombre, nombre)));
+    }
+    const filtro = document.getElementById('filtro-juzgado');
+    if (filtro) {
+        filtro.querySelectorAll('option:not([value="todos"])').forEach(o => o.remove());
+        juzgados.forEach(nombre => filtro.add(new Option(nombre, nombre)));
+    }
+}
+
+/**
  * Renderiza la lista de archivos PDF disponibles para un juzgado.
  * @param {string[]} archivos - Un array con los nombres de los archivos.
  * @param {string} juzgado - El nombre del juzgado seleccionado.
