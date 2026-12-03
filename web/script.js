@@ -111,6 +111,10 @@ document.addEventListener('DOMContentLoaded', function () {
  * precarga de todos los datos en segundo plano.
  */
 async function iniciarApp() {
+    if (!(await verificarSesion())) {
+        mostrarLogin();
+        return;
+    }
     const config = await eel.get_config()();
     poblarSelectoresJuzgados(config);
     cargarArchivosPDF();
@@ -244,6 +248,10 @@ function setupEventListeners() {
 
 function manejarRespuesta(respuesta, contenedor) {
     if (respuesta.success) return true;
+    if (respuesta.error === 'sesion') {
+        mostrarLogin();
+        return false;
+    }
     const mensaje = respuesta.message || respuesta.error || 'Ocurrió un error desconocido.';
     if (contenedor) contenedor.innerHTML = `<p style="color: red;">${mensaje}</p>`; // Para errores de carga de tabla
     else showCustomAlert(mensaje, 'Error'); // Usar el nuevo modal de alerta

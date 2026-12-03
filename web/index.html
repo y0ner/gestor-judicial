@@ -30,6 +30,34 @@
             </div>
         </div>
     </div>
+
+    <!-- ============================================= -->
+    <!--      INICIO DE SESIÓN (SOLO MODO SUPABASE)    -->
+    <!-- ============================================= -->
+    <section id="vista-login" class="hidden" aria-label="Inicio de sesión">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <span class="material-icons">gavel</span>
+                </div>
+                <h2>Gestor Judicial</h2>
+                <p class="login-subtitulo">Inicia sesión para acceder a tus procesos</p>
+            </div>
+            <form id="form-login" class="login-form">
+                <div class="form-group">
+                    <label for="login-email">Correo electrónico</label>
+                    <input type="email" id="login-email" autocomplete="username" placeholder="correo@ejemplo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" autocomplete="current-password" placeholder="••••••••" required>
+                </div>
+                <p id="login-error" class="login-error hidden" role="alert"></p>
+                <button type="submit" id="btn-login" class="btn btn-primary login-submit">Iniciar sesión</button>
+            </form>
+        </div>
+    </section>
+
     <header id="main-header" class="header">
         <div class="header-container">
             <div class="logo">
@@ -209,6 +237,15 @@
                         Cambios</button>
                 </div>
                 <p id="save-feedback" class="feedback-message"></p>
+            </div>
+            <div class="card almacenamiento-card" id="card-almacenamiento">
+                <h3><span class="material-icons">storage</span> Almacenamiento</h3>
+                <div class="almacenamiento-contenido">
+                    <p id="almacenamiento-estado" class="almacenamiento-estado">Local (SQLite, datos de demostración)</p>
+                    <button type="button" id="btn-cerrar-sesion" class="btn btn-danger hidden">
+                        <span class="material-icons">logout</span> Cerrar sesión
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -482,6 +519,7 @@
     <script type="text/javascript" src="scripts/view-tareas.js"></script>
     <script type="text/javascript" src="scripts/view-historial.js"></script>
     <script type="text/javascript" src="scripts/view-config.js"></script>
+    <script type="text/javascript" src="scripts/view-login.js"></script>
 
     <!-- ============================================= -->
     <!-- MAIN APPLICATION ENTRY POINT -->
