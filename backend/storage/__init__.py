@@ -4,6 +4,8 @@
 * Con ``SUPABASE_URL`` y ``SUPABASE_ANON_KEY`` en ``.env``: Supabase, con inicio de sesión.
 
 ``GESTOR_DB_PATH`` cambia la ruta del archivo SQLite (lo usan las pruebas).
+``GESTOR_DEMO=0`` crea la base SQLite vacía, sin los datos de demostración (solo aplica a una
+base nueva).
 """
 
 import os
@@ -44,7 +46,8 @@ def crear_almacen():
     from .sqlite import SqliteAlmacen
 
     ruta = os.environ.get("GESTOR_DB_PATH") or ruta_datos("gestor.db")
-    return SqliteAlmacen(ruta)
+    sembrar = os.environ.get("GESTOR_DEMO", "1").strip() != "0"
+    return SqliteAlmacen(ruta, sembrar=sembrar)
 
 
 def get_almacen():

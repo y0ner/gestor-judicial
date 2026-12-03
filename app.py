@@ -4,6 +4,7 @@ import threading
 
 import eel
 
+from backend.storage import cargar_env
 from backend.storage.hojas import HOJAS_ACTIVAS
 from backend.utils import config_manager, database, file_handler
 from backend.services import (
@@ -33,6 +34,8 @@ from backend.services import (
 # --- CONFIGURACIÓN ---
 # La lógica de carga ahora está en el módulo config_manager.
 # La variable 'config' sigue siendo global para un acceso rápido.
+# El .env se lee antes que config.json: puede traer GESTOR_ESTADOS_DIR, que se usa al crearlo.
+cargar_env()
 config = config_manager.load_config()
 
 
