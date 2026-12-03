@@ -1,0 +1,143 @@
+/* ================================================= */
+/* --- PANTALLA DE INICIO DE SESIÓN Y SESIÓN --- */
+/* ================================================= */
+
+#vista-login {
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+    background-color: var(--color-fondo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    font-family: var(--fuente-principal);
+}
+
+#vista-login.hidden {
+    display: none;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--borde-radius);
+    box-shadow: var(--sombra-card-hover);
+    padding: 32px;
+    box-sizing: border-box;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.login-logo {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px auto;
+    border-radius: 50%;
+    background-color: var(--color-primario-pastel);
+    color: var(--color-primario);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-logo .material-icons {
+    font-size: 32px;
+}
+
+.login-header h2 {
+    margin: 0 0 6px 0;
+    color: var(--color-secundario);
+    font-size: 1.5em;
+}
+
+.login-subtitulo {
+    margin: 0;
+    color: var(--color-texto-secundario);
+    font-size: 0.95em;
+}
+
+.login-form .form-group {
+    margin: 0 0 16px 0;
+}
+
+.login-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--color-texto-principal);
+    font-size: 0.92em;
+}
+
+.login-form input[type="email"],
+.login-form input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--borde-radius);
+    background-color: var(--color-fondo);
+    color: var(--color-texto-principal);
+    font-family: var(--fuente-principal);
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.login-form input[type="email"]:focus,
+.login-form input[type="password"]:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    background-color: var(--color-card);
+    box-shadow: 0 0 0 3px var(--color-primario-pastel);
+}
+
+.login-error {
+    margin: 0 0 16px 0;
+    padding: 10px 12px;
+    border-radius: var(--borde-radius);
+    background-color: var(--color-peligro-pastel);
+    color: var(--color-peligro-texto);
+    border: 1px solid var(--color-peligro);
+    font-size: 0.9em;
+}
+
+.login-error.hidden {
+    display: none;
+}
+
+.login-submit {
+    width: 100%;
+    padding: 12px 20px;
+}
+
+.login-submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
+}
+
+/* --- TARJETA DE ALMACENAMIENTO EN CONFIGURACIÓN --- */
+.almacenamiento-card {
+    margin-top: 20px;
+}
+
+.almacenamiento-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.almacenamiento-estado {
+    margin: 0;
+    color: var(--color-texto-principal);
+    font-weight: 500;
+}

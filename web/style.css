@@ -8,6 +8,7 @@
 @import url("styles/_table.css");
 @import url("styles/_views.css");
 @import url("styles/_responsive.css");
+@import url("styles/_login.css");
 
 /* --- NUEVO: Estilos para inputs de URL en configuración --- */
 .form-group-url {
