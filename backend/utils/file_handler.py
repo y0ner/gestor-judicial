@@ -1,9 +1,11 @@
-import os
-import sys
-import re
-import threading
-from pypdf import PdfReader
 from datetime import datetime
+import os
+import re
+import subprocess
+import sys
+import threading
+
+from pypdf import PdfReader
 
 # --- CONSTANTES PARA EXTRACCIÓN DE FECHAS ---
 meses_es_a_numero = {
@@ -11,6 +13,26 @@ meses_es_a_numero = {
     "julio": 7, "agosto": 8, "septiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12,
 }
 regex_meses_es = "|".join(meses_es_a_numero.keys())
+
+_SEP_GRUPO = r"[ \t\u00a0.-]"
+_PATRON_RADICADO_CONTINUO = re.compile(r"\b[0-9]{23}\b")
+_PATRON_RADICADO_AGRUPADO = re.compile(
+    r"(?<!\d)(?<!\d[.-])"
+    r"(?:\d{12}"
+    r"|\d{5}(?:" + _SEP_GRUPO + r"\d{2}){2}" + _SEP_GRUPO + r"\d{3}"
+    r"|\d{5}" + _SEP_GRUPO + r"\d{4}" + _SEP_GRUPO + r"\d{3}"
+    r"|\d{5}" + _SEP_GRUPO + r"\d{7}"
+    r"|\d{9}" + _SEP_GRUPO + r"\d{3}"
+    r"|\d{7}" + _SEP_GRUPO + r"\d{2}" + _SEP_GRUPO + r"\d{3})"
+    + _SEP_GRUPO +
+    r"(?:\d{4}" + _SEP_GRUPO + r"\d{5}" + _SEP_GRUPO + r"\d{2}"
+    r"|\d{4}" + _SEP_GRUPO + r"\d{7}"
+    r"|\d{9}" + _SEP_GRUPO + r"\d{2})"
+    r"(?!\d)(?![.-]\d)"
+)
+_PATRON_RADICADO_SEPARADORES = re.compile(
+    r"(?<!\d)(?<!\d[.-])\d{1,12}(?:[.-]\d{1,12})+(?!\d)(?![.-]\d)"
+)
 
 
 def extraer_fecha_de_nombre_archivo(nombre_archivo):
@@ -69,11 +91,24 @@ def listar_archivos_pdf_logic(config, nombre_juzgado):
     return archivos_pdf
 
 
+def extraer_radicados_de_texto(texto):
+    """Extrae radicados continuos o agrupados de 23 dígitos sin unir números distintos."""
+    texto_unido = re.sub(r"(?<=\d)-\s*\n\s*(?=\d)", "-", texto)
+    radicados = set(_PATRON_RADICADO_CONTINUO.findall(texto_unido))
+    for linea in texto_unido.splitlines():
+        for patron in (_PATRON_RADICADO_AGRUPADO, _PATRON_RADICADO_SEPARADORES):
+            for coincidencia in patron.finditer(linea):
+                normalizado = re.sub(r"\D", "", coincidencia.group(0))
+                if len(normalizado) == 23:
+                    radicados.add(normalizado)
+    return radicados
+
+
 def extraer_radicados_de_pdf(ruta_pdf_completa):
     """Abre un PDF y extrae todos los números de 23 dígitos."""
     lector = PdfReader(ruta_pdf_completa)
     texto = "\n".join(pagina.extract_text() or "" for pagina in lector.pages)
-    return set(re.findall(r"\b[0-9]{23}\b", texto))
+    return extraer_radicados_de_texto(texto)
 
 
 def abrir_archivo_os(ruta_archivo):
@@ -83,9 +118,9 @@ def abrir_archivo_os(ruta_archivo):
             if sys.platform == "win32":
                 os.startfile(ruta_archivo)
             elif sys.platform == "darwin":  # macOS
-                os.system(f"open {ruta_archivo}")
+                subprocess.Popen(["open", ruta_archivo])
             else:  # linux variants
-                os.system(f"xdg-open {ruta_archivo}")
+                subprocess.Popen(["xdg-open", ruta_archivo])
             return {"success": True, "message": f"Archivo abierto: {ruta_archivo}"}
         else:
             return {"success": False, "message": f"No se encontró el archivo: {ruta_archivo}"}
