@@ -136,6 +136,11 @@
     flex-wrap: wrap;
 }
 
+/* .btn (display: inline-flex) se carga después de .hidden y le ganaría. */
+#btn-cerrar-sesion.hidden {
+    display: none;
+}
+
 .almacenamiento-estado {
     margin: 0;
     color: var(--color-texto-principal);

@@ -60,6 +60,9 @@
 .tab-link::after {
     content: '';
     position: absolute;
+    /* Anula el top: 50% y el redondeo del efecto ripple de button::after */
+    top: auto;
+    border-radius: 0;
     bottom: 0;
     left: 0;
     width: 100%;
@@ -123,6 +126,10 @@
 .tab-link-tareas.active::after {
     content: '';
     position: absolute;
+    /* Anula el top, el redondeo y el desplazamiento del ripple de button::after */
+    top: auto;
+    border-radius: 0;
+    transform: none;
     bottom: -2px;
     /* Se posiciona sobre el borde del contenedor */
     left: 0;
