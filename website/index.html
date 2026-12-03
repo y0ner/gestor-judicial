@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestor Judicial · Procesos, llamadas y estados en una ventana</title>
+<meta name="description" content="Aplicación de escritorio para oficinas de abogados: organiza procesos, llamadas y tareas, y cruza los radicados de los PDF de estados con tus procesos activos. Demostración pública con datos ficticios.">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gestor Judicial">
+<meta property="og:description" content="Organiza procesos, llamadas y tareas, y cruza los estados en PDF con tus radicados.">
+<meta property="og:image" content="https://gestor-judicial.vercel.app/img/og.png">
+<meta property="og:url" content="https://gestor-judicial.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preload" href="fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Poppins;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/poppins-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Poppins;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/poppins-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --bg:#f8fafc; --surface:#ffffff; --sunk:#eef2f7; --line:#dbe3ee;
+  --ink:#0f172a; --ink-2:#334155; --ink-3:#5b6b80;
+  --navy:#111827; --navy-2:#1f2937; --on-navy:#e5e7eb; --on-navy-2:#9ca3af;
+  --blue:#2563eb; --blue-ink:#1d4ed8; --blue-soft:#dbeafe; --blue-wash:#eff6ff;
+  --paper:#ffffff; --paper-line:#e2e8f0; --paper-head:#1e293b; --strip:#fef3c7; --strip-ink:#92400e;
+  --red:#b91c1c; --red-bg:#fee2e2; --green:#15803d; --green-bg:#dcfce7;
+  --amber:#a16207; --amber-bg:#fef9c3; --violet:#7e22ce; --violet-bg:#f3e8ff;
+  --shadow:0 18px 44px -18px rgba(15,23,42,.28),0 2px 6px rgba(15,23,42,.06);
+  --mono:ui-monospace,"Cascadia Mono","DejaVu Sans Mono",Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1120; --surface:#111a2e; --sunk:#0f172a; --line:#24324a;
+  --ink:#e8edf5; --ink-2:#c3cddc; --ink-3:#93a1b6;
+  --navy:#060b17; --navy-2:#131c2f;
+  --blue:#60a5fa; --blue-ink:#93c5fd; --blue-soft:#1e3a5f; --blue-wash:#132544;
+  --paper:#151f33; --paper-line:#26344d; --paper-head:#dbe4f0; --strip:#3b2f12; --strip-ink:#fcd34d;
+  --red:#fca5a5; --red-bg:#3f1d24; --green:#86efac; --green-bg:#14321f;
+  --amber:#fde68a; --amber-bg:#3a3214; --violet:#d8b4fe; --violet-bg:#2e1d47;
+  --shadow:0 18px 44px -18px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.35);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0b1120; --surface:#111a2e; --sunk:#0f172a; --line:#24324a;
+  --ink:#e8edf5; --ink-2:#c3cddc; --ink-3:#93a1b6;
+  --navy:#060b17; --navy-2:#131c2f;
+  --blue:#60a5fa; --blue-ink:#93c5fd; --blue-soft:#1e3a5f; --blue-wash:#132544;
+  --paper:#151f33; --paper-line:#26344d; --paper-head:#dbe4f0; --strip:#3b2f12; --strip-ink:#fcd34d;
+  --red:#fca5a5; --red-bg:#3f1d24; --green:#86efac; --green-bg:#14321f;
+  --amber:#fde68a; --amber-bg:#3a3214; --violet:#d8b4fe; --violet-bg:#2e1d47;
+  --shadow:0 18px 44px -18px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue-ink);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+html{scrollbar-color:var(--line) var(--bg)}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(1.75rem,1.2rem + 2vw,2.6rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:600;letter-spacing:-.015em}
+p{margin:0}
+code{font-family:var(--mono);font-size:.88em;background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:.1em .4em}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Navegación: la barra azul marino de la app */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--on-navy)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.12rem;letter-spacing:-.01em}
+.brand img{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{color:var(--on-navy);text-decoration:none;font-size:.92rem;font-weight:500;padding:8px 12px;border-radius:8px;transition:background .2s}
+.links a:hover{background:rgba(255,255,255,.08)}
+.tools{display:flex;align-items:center;gap:6px}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;min-width:38px;padding:0 10px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:transparent;color:var(--on-navy);font:600 .85rem Poppins,sans-serif;cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s}
+.tbtn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}
+.tbtn.code{background:var(--blue);border-color:transparent;color:#fff;padding:0 14px}
+:root[data-theme="dark"] .tbtn.code{color:#0b1120}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tbtn.code{color:#0b1120}}
+.tbtn.code:hover{background:var(--blue-ink)}
+.theme-moon{display:none}
+:root[data-theme="dark"] .theme-sun{display:none}:root[data-theme="dark"] .theme-moon{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-sun{display:none}:root:not([data-theme="light"]) .theme-moon{display:block}}
+
+/* Héroe */
+.hero{padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,1.4rem + 3.2vw,3.7rem);font-weight:700;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.lead{margin-top:22px;font-size:1.13rem;color:var(--ink-2);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:12px;font:600 1rem Poppins,sans-serif;text-decoration:none;transition:transform .2s cubic-bezier(.16,1,.3,1),background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:0 8px 20px -10px rgba(15,23,42,.6)}
+:root[data-theme="dark"] .btn-primary{background:var(--blue);color:#0b1120}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn-primary{background:var(--blue);color:#0b1120}}
+.btn-primary:hover{text-decoration:none}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue-ink);text-decoration:none}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;padding:0;list-style:none;color:var(--ink-3);font-size:.9rem;font-weight:500}
+.meta li{display:flex;align-items:center;gap:8px}
+.meta .ico{width:17px;height:17px;color:var(--blue)}
+
+/* La demostración del cruce */
+.cross{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.doc{background:var(--paper);border:1px solid var(--paper-line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.doc-head{padding:16px 18px 12px;text-align:center;border-bottom:1px solid var(--paper-line)}
+.doc-head b{display:block;font-size:.86rem;letter-spacing:.01em;color:var(--paper-head)}
+.doc-head span{display:block;font-size:.8rem;color:var(--ink-3);margin-top:2px}
+.strip{margin:10px 14px 4px;padding:5px 8px;background:var(--strip);color:var(--strip-ink);border-radius:6px;font-size:.76rem;font-weight:600;text-align:center;letter-spacing:.02em}
+.rows-wrap{position:relative}
+.rows{list-style:none;margin:0;padding:6px 8px 10px}
+.row{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:center;padding:7px 8px;border-radius:8px;font-size:.78rem;color:var(--ink-2);transition:background .5s cubic-bezier(.16,1,.3,1),color .5s}
+.row i{font-style:normal;color:var(--ink-3);text-align:right;font-variant-numeric:tabular-nums}
+.row .rad{font-family:var(--mono);font-size:.8rem;letter-spacing:.02em;white-space:nowrap}
+.row.hit{background:var(--blue-soft);color:var(--ink)}
+.row.hit .rad{color:var(--blue-ink);font-weight:600}
+.row.hit i,.cross.armed .row.hit.on i{color:var(--ink-2)}
+.scan{position:absolute;left:8px;right:8px;height:34px;top:6px;border-radius:8px;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--blue) 14%,transparent),transparent);
+  box-shadow:0 1px 0 color-mix(in srgb,var(--blue) 55%,transparent)}
+.mine{background:var(--navy);color:var(--on-navy);border:1px solid rgba(255,255,255,.06);border-radius:14px;box-shadow:var(--shadow);padding:16px 14px 14px;margin-top:34px}
+.mine-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px 12px}
+.mine-head b{font-size:.92rem;color:#fff}
+.count{font-size:.78rem;font-weight:600;color:#bfdbfe;background:rgba(96,165,250,.16);border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums}
+.case{background:var(--navy-2);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;margin-top:8px;transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.case b{display:block;font-size:.84rem;font-weight:600;color:#fff}
+.case .rad{display:block;font-family:var(--mono);font-size:.78rem;color:#93c5fd;margin-top:2px}
+.case .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:.74rem}
+.box{color:var(--on-navy-2)}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-weight:600}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.p-amber{background:#fef9c3;color:#854d0e}.p-green{background:#dcfce7;color:#166534}
+.cross.armed .row.hit{background:transparent;color:var(--ink-2)}
+.cross.armed .row.hit .rad{color:inherit;font-weight:400}
+.cross.armed .row.hit.on{background:var(--blue-soft);color:var(--ink)}
+.cross.armed .row.hit.on .rad{color:var(--blue-ink);font-weight:600}
+.cross.armed .case{opacity:0;transform:translateY(10px)}
+.cross.armed .case.on{opacity:1;transform:none}
+.fake{margin-top:14px;font-size:.8rem;color:var(--ink-3);text-align:right}
+
+/* Aviso */
+.notice{background:var(--surface);border-block:1px solid var(--line)}
+.notice .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;padding-block:26px}
+.notice .ico{width:28px;height:28px;color:var(--blue)}
+.notice h2{font-size:1.15rem;letter-spacing:-.01em}
+.notice p{color:var(--ink-2);margin-top:4px;max-width:62em;font-size:.98rem}
+.notice .acts{display:flex;gap:10px;flex-wrap:wrap}
+.notice .btn{height:44px;font-size:.92rem;padding:0 18px}
+
+/* Secciones */
+section.block{padding:104px 0 0}
+.head{max-width:44em}
+.head p{margin-top:14px;color:var(--ink-2);font-size:1.08rem}
+
+/* Cómo funciona: una tira de tres pasos sobre la captura real */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:44px;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.step{padding:26px 26px 28px;position:relative}
+.step+.step{border-left:1px solid var(--line)}
+.step .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--blue-wash);color:var(--blue-ink);font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums}
+.step h3{margin-top:16px}
+.step p{margin-top:8px;color:var(--ink-2);font-size:.97rem}
+.shot{margin-top:28px;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface);border:1px solid var(--line)}
+.shot .bar{height:28px;background:var(--navy);display:flex;align-items:center;gap:6px;padding-left:12px}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#475569}
+
+/* Funciones: filas alternas texto + captura */
+.feat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;margin-top:72px}
+.feat.flip{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.feat.flip .txt{order:2}
+.feat .txt p{margin-top:12px;color:var(--ink-2)}
+.feat ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.feat li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-2);font-size:.97rem}
+.feat li .ico{color:var(--blue);margin-top:4px;width:18px;height:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair .shot{margin-top:0}
+
+/* Almacenamiento */
+.modes{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.mode{padding:32px}
+.mode+.mode{border-left:1px solid var(--line);background:var(--sunk)}
+.mode .tag{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--blue-ink);font-size:.92rem}
+.mode h3{margin-top:12px;font-size:1.35rem}
+.mode p{margin-top:10px;color:var(--ink-2)}
+.mode ul{margin:16px 0 0;padding-left:1.1em;color:var(--ink-2);display:grid;gap:6px}
+
+/* Galería */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:44px}
+.gallery figure{margin:0}
+.gallery a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.gallery a:hover{transform:translateY(-3px)}
+.gallery figcaption{margin-top:10px;font-size:.92rem;color:var(--ink-2)}
+.foot-note{margin-top:22px;font-size:.88rem;color:var(--ink-3)}
+
+/* Instalación */
+.install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:44px}
+.opt{border:1px solid var(--line);border-radius:16px;padding:32px;background:var(--surface)}
+.opt.main{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.opt.main h3{color:#fff}
+.opt.main p{color:#cbd5e1}
+.opt h3{font-size:1.35rem}
+.opt p{margin-top:10px;color:var(--ink-2)}
+.opt .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.opt.main .btn-primary{background:#fff;color:var(--navy);box-shadow:none}
+.opt.main .btn-primary:hover{background:#dbeafe}
+.opt.main .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+.opt.main .btn-ghost:hover{border-color:#fff;color:#fff}
+pre{margin:18px 0 0;padding:16px 18px;background:var(--sunk);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font:500 .86rem/1.7 var(--mono);color:var(--ink)}
+
+footer{margin-top:112px;border-top:1px solid var(--line);padding:32px 0 44px;color:var(--ink-3);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:var(--ink-2)}
+
+@media (max-width:1020px){
+  .links{display:none}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:44px}
+  .feat,.feat.flip{grid-template-columns:minmax(0,1fr);gap:28px}
+  .feat.flip .txt{order:0}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{width:min(1180px,100% - 32px)}
+  .hero{padding:40px 0 52px}
+  .cross{grid-template-columns:minmax(0,1fr)}
+  .mine{margin-top:0}
+  .notice .wrap{grid-template-columns:1fr;gap:12px}
+  .flow,.modes,.install,.gallery,.pair{grid-template-columns:minmax(0,1fr)}
+  .step+.step,.mode+.mode{border-left:0;border-top:1px solid var(--line)}
+  section.block{padding-top:76px}
+  .tbtn.code span{display:none}
+  .mode,.opt{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.4-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.3 5.8 2.6 5.8 2.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-off" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="i-py" viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></symbol>
+  <symbol id="i-lic" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.4 3.4 8 8 9 4.6-1 8-4.6 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+  <symbol id="i-chk" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10.5a4 4 0 0 0 .6-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18Z"/><path d="M10 14.5h4v-2a2 2 0 0 0-4 0v2Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/icono-96.png" width="32" height="32" alt="">Gestor Judicial</a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#como-funciona" data-i18n="nav.how">Cómo funciona</a>
+      <a href="#funciones" data-i18n="nav.features">Funciones</a>
+      <a href="#capturas" data-i18n="nav.shots">Capturas</a>
+      <a href="#instalacion" data-i18n="nav.install">Instalación</a>
+    </nav>
+    <div class="tools">
+      <button class="tbtn" id="lang" type="button" aria-label="Change language to English">EN</button>
+      <button class="tbtn" id="theme" type="button" aria-label="Cambiar tema" data-i18n-aria="theme.label">
+        <svg class="ico theme-sun"><use href="#i-sun"/></svg><svg class="ico theme-moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="tbtn code" href="https://github.com/y0ner/gestor-judicial"><svg class="ico"><use href="#i-gh"/></svg><span data-i18n="nav.code">Código fuente</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1><span data-i18n="hero.t1">Los estados del día,</span> <em data-i18n="hero.t2">cruzados con tus procesos.</em></h1>
+        <p class="lead" data-i18n="hero.lead">Gestor Judicial es una aplicación de escritorio para oficinas de abogados. Organiza procesos, llamadas y tareas, y con un clic te dice qué radicados de tus clientes salieron en el PDF de estados.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/y0ner/gestor-judicial"><svg class="ico"><use href="#i-gh"/></svg><span data-i18n="cta.code">Ver el código en GitHub</span></a>
+          <a class="btn btn-ghost" href="#instalacion"><span data-i18n="cta.install">Pedir una instalación</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+        <ul class="meta">
+          <li><svg class="ico"><use href="#i-win"/></svg>Windows 10/11 · Linux</li>
+          <li><svg class="ico"><use href="#i-off"/></svg><span data-i18n="meta.offline">Funciona sin internet</span></li>
+          <li><svg class="ico"><use href="#i-py"/></svg>Python 3.12</li>
+          <li><svg class="ico"><use href="#i-lic"/></svg><span data-i18n="meta.license">Licencia MIT</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="cross" id="cross" aria-label="Ejemplo: tres radicados del estado coinciden con procesos activos" data-i18n-aria="cross.label">
+          <div class="doc">
+            <div class="doc-head"><b>JUZGADO 002 DE FAMILIA DEL CIRCUITO</b><span data-i18n="doc.sub">Estado No. 101 · 1 de diciembre de 2026</span></div>
+            <div class="strip" data-i18n="doc.strip">DOCUMENTO FICTICIO DE DEMOSTRACIÓN</div>
+            <div class="rows-wrap">
+            <div class="scan" aria-hidden="true"></div>
+            <ol class="rows">
+              <li class="row"><i>1</i><span class="rad">99999311000220240045800</span></li>
+              <li class="row"><i>2</i><span class="rad">99999311000220230029800</span></li>
+              <li class="row hit"><i>3</i><span class="rad">99999311000220260027100</span></li>
+              <li class="row hit"><i>4</i><span class="rad">99999311000220240008900</span></li>
+              <li class="row"><i>5</i><span class="rad">99999311000220260004100</span></li>
+              <li class="row"><i>6</i><span class="rad">99999311000220260024900</span></li>
+              <li class="row"><i>7</i><span class="rad">99999311000220240014500</span></li>
+              <li class="row"><i>8</i><span class="rad">99999311000220230025100</span></li>
+              <li class="row"><i>9</i><span class="rad">99999311000220230007300</span></li>
+              <li class="row"><i>10</i><span class="rad">99999311000220260040400</span></li>
+              <li class="row hit"><i>11</i><span class="rad">99999311000220230039900</span></li>
+            </ol>
+            </div>
+          </div>
+          <div class="mine">
+            <div class="mine-head"><b data-i18n="mine.title">Tus procesos</b><span class="count" id="count" data-i18n="mine.count">3 coincidencias</span></div>
+            <div class="case"><b>Mateo Pineda Duarte</b><span class="rad">99999311000220260027100</span><div class="tags"><span class="box" data-i18n="mine.c1">Caja 3 · No. 4</span><span class="pill p-amber" data-i18n="st.pending">Pendiente de notificación</span></div></div>
+            <div class="case"><b>David Trujillo Montoya</b><span class="rad">99999311000220240008900</span><div class="tags"><span class="box" data-i18n="mine.c2">Caja 1 · No. 2</span><span class="pill p-green" data-i18n="st.admitted">Demanda admitida</span></div></div>
+            <div class="case"><b>Esteban Pineda Aristizábal</b><span class="rad">99999311000220230039900</span><div class="tags"><span class="box" data-i18n="mine.c3">Caja 4 · No. 2</span><span class="pill p-amber" data-i18n="st.pending">Pendiente de notificación</span></div></div>
+          </div>
+        </div>
+        <p class="fake" data-i18n="cross.fake">Datos ficticios, los mismos de la demostración del repositorio.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="notice" aria-labelledby="aviso-t">
+    <div class="wrap">
+      <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+      <div>
+        <h2 id="aviso-t" data-i18n="notice.t">Demostración pública con datos ficticios</h2>
+        <p data-i18n="notice.p">No hay una versión descargable. Para una instalación oficial, escríbeme por GitHub o LinkedIn. O compílala tú mismo con la guía del repositorio.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/yoner-isaza-3b6165400"><svg class="ico"><use href="#i-in"/></svg>LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/y0ner"><svg class="ico"><use href="#i-gh"/></svg>@y0ner</a>
+      </div>
+    </div>
+  </aside>
+
+  <section class="block" id="como-funciona">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="how.t">De la carpeta de estados a la llamada al cliente</h2>
+        <p data-i18n="how.p">Cada día los juzgados publican sus estados en PDF. La app los lee por ti y te muestra solo lo que toca a tus procesos.</p>
+      </div>
+      <div class="flow">
+        <div class="step"><span class="n">1</span><h3 data-i18n="s1.t">Guarda los estados</h3><p data-i18n="s1.p">Una carpeta por juzgado. La app lista los PDF del más reciente al más antiguo según la fecha del nombre del archivo.</p></div>
+        <div class="step"><span class="n">2</span><h3 data-i18n="s2.t">Compara</h3><p data-i18n="s2.p">Extrae los radicados de 23 dígitos, también los escritos en grupos con guiones, y los cruza con tus procesos activos.</p></div>
+        <div class="step"><span class="n">3</span><h3 data-i18n="s3.t">Actúa</h3><p data-i18n="s3.p">Cada coincidencia queda en el historial. Abre el PDF, ve al portal de publicaciones o registra la llamada al cliente.</p></div>
+      </div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/2.webp" width="1200" height="675" loading="lazy" alt="Comparador de estados: el Estado No. 101 del Juzgado 02 de Familia da 3 coincidencias" data-i18n-alt="alt.2"></div>
+    </div>
+  </section>
+
+  <section class="block" id="funciones">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="feat.t">El archivo del despacho, en una ventana</h2>
+        <p data-i18n="feat.p">Pensada para el trabajo diario de una oficina: rápida de leer, con los mismos números de caja que el archivo físico.</p>
+      </div>
+
+      <div class="feat">
+        <div class="txt">
+          <h3 data-i18n="f1.t">Procesos ordenados como en las cajas</h3>
+          <p data-i18n="f1.p">Institucionales, particulares, poderes y archivados, cada uno con su número, caja, radicado, estado de color y anotaciones.</p>
+          <ul>
+            <li><svg class="ico"><use href="#i-chk"/></svg><span data-i18n="f1.a">Búsqueda en todos los campos y filtro por caja.</span></li>
+            <li><svg class="ico"><use href="#i-chk"/></svg><span data-i18n="f1.b">Agregar, editar, archivar, restaurar y eliminar. El radicado no se repite.</span></li>
+            <li><svg class="ico"><use href="#i-chk"/></svg><span data-i18n="f1.c">Los poderes se promueven a proceso cuando se radican.</span></li>
+          </ul>
+        </div>
+        <div class="pair">
+          <div class="shot"><img src="img/1.webp" width="1200" height="675" loading="lazy" alt="Listado de procesos institucionales con caja, radicado y estado" data-i18n-alt="alt.1"></div>
+          <div class="shot"><img src="img/3.webp" width="1200" height="675" loading="lazy" alt="Edición de un proceso" data-i18n-alt="alt.3"></div>
+        </div>
+      </div>
+
+      <div class="feat flip">
+        <div class="txt">
+          <h3 data-i18n="f2.t">Llamadas y tareas</h3>
+          <p data-i18n="f2.p">Registra cada llamada desde el proceso del cliente y lleva la lista de pendientes de la oficina.</p>
+          <ul>
+            <li><svg class="ico"><use href="#i-chk"/></svg><span data-i18n="f2.a">Registro de llamadas con fecha y detalles, listo para imprimir.</span></li>
+            <li><svg class="ico"><use href="#i-chk"/></svg><span data-i18n="f2.b">Tareas pendientes y completadas en dos columnas.</span></li>
+          </ul>
+        </div>
+        <div class="pair">
+          <div class="shot"><img src="img/4.webp" width="1200" height="675" loading="lazy" alt="Registro de llamadas" data-i18n-alt="alt.4"></div>
+          <div class="shot"><img src="img/5.webp" width="1200" height="675" loading="lazy" alt="Tareas pendientes y completadas" data-i18n-alt="alt.5"></div>
+        </div>
+      </div>
+
+      <div class="feat">
+        <div class="txt">
+          <h3 data-i18n="f3.t">Historial y búsqueda en el portal</h3>
+          <p data-i18n="f3.p">Las coincidencias se guardan con su juzgado y su archivo, con totales de hoy, de 7 y de 30 días.</p>
+          <ul>
+            <li><svg class="ico"><use href="#i-chk"/></svg><span data-i18n="f3.a">Búsqueda por radicado, archivo o juzgado.</span></li>
+            <li><svg class="ico"><use href="#i-chk"/></svg><span data-i18n="f3.b">Un botón abre Chrome en el portal público de publicaciones procesales y elige el despacho por ti.</span></li>
+          </ul>
+        </div>
+        <div class="shot"><img src="img/6.webp" width="1200" height="675" loading="lazy" alt="Historial de coincidencias con totales" data-i18n-alt="alt.6"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="almacenamiento">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="st.t">Tus datos, donde decidas</h2>
+        <p data-i18n="st.p">La misma app, con dos formas de guardar. Ambas pasan la misma batería de pruebas.</p>
+      </div>
+      <div class="modes">
+        <div class="mode">
+          <span class="tag"><svg class="ico"><use href="#i-db"/></svg><span data-i18n="m1.tag">Por defecto</span></span>
+          <h3 data-i18n="m1.t">Local, en el mismo equipo</h3>
+          <p data-i18n="m1.p">Un archivo SQLite junto a la app. Sin cuentas, sin configuración y sin internet.</p>
+          <ul><li data-i18n="m1.a">La demo arranca con 35 procesos ficticios.</li><li data-i18n="m1.b">Con GESTOR_DEMO=0 empieza vacía, para datos reales.</li></ul>
+        </div>
+        <div class="mode">
+          <span class="tag"><svg class="ico"><use href="#i-cloud"/></svg><span data-i18n="m2.tag">Opcional</span></span>
+          <h3 data-i18n="m2.t">Supabase, para el equipo</h3>
+          <p data-i18n="m2.p">Varias personas con la misma información, con inicio de sesión y una base cerrada.</p>
+          <ul><li data-i18n="m2.a">Solo entran los miembros que autoriza el administrador.</li><li data-i18n="m2.b">Reglas de seguridad (RLS) en todas las tablas; las migraciones vienen en el repositorio.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="capturas">
+    <div class="wrap">
+      <div class="head"><h2 data-i18n="g.t">Capturas</h2></div>
+      <div class="gallery">
+        <figure><a href="img/1.webp"><img src="img/1.webp" width="1200" height="675" loading="lazy" alt="Listado de procesos" data-i18n-alt="alt.1"></a><figcaption data-i18n="g.1">Listado de procesos institucionales.</figcaption></figure>
+        <figure><a href="img/3.webp"><img src="img/3.webp" width="1200" height="675" loading="lazy" alt="Edición de un proceso" data-i18n-alt="alt.3"></a><figcaption data-i18n="g.3">Edición de un proceso.</figcaption></figure>
+        <figure><a href="img/4.webp"><img src="img/4.webp" width="1200" height="675" loading="lazy" alt="Registro de llamadas" data-i18n-alt="alt.4"></a><figcaption data-i18n="g.4">Registro de llamadas.</figcaption></figure>
+        <figure><a href="img/5.webp"><img src="img/5.webp" width="1200" height="675" loading="lazy" alt="Tareas" data-i18n-alt="alt.5"></a><figcaption data-i18n="g.5">Tareas pendientes y completadas.</figcaption></figure>
+        <figure><a href="img/6.webp"><img src="img/6.webp" width="1200" height="675" loading="lazy" alt="Historial de coincidencias" data-i18n-alt="alt.6"></a><figcaption data-i18n="g.6">Historial de coincidencias.</figcaption></figure>
+        <figure><a href="img/7.webp"><img src="img/7.webp" width="1200" height="675" loading="lazy" alt="Configuración" data-i18n-alt="alt.7"></a><figcaption data-i18n="g.7">Configuración y almacenamiento.</figcaption></figure>
+      </div>
+      <p class="foot-note" data-i18n="g.note">Capturas reales de la app con los datos ficticios de la demostración, a 1366 × 768.</p>
+    </div>
+  </section>
+
+  <section class="block" id="instalacion">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="i.t">¿La quieres en tu oficina?</h2>
+        <p data-i18n="i.p">El repositorio es una demostración y no publica instaladores. Hay dos caminos.</p>
+      </div>
+      <div class="install">
+        <div class="opt main">
+          <h3 data-i18n="i1.t">Instalación oficial</h3>
+          <p data-i18n="i1.p">Escríbeme y la dejamos instalada y configurada para tu oficina: tus juzgados, tu carpeta de estados y, si trabajan varias personas, una base solo para tu equipo.</p>
+          <div class="acts">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/yoner-isaza-3b6165400"><svg class="ico"><use href="#i-in"/></svg>LinkedIn</a>
+            <a class="btn btn-ghost" href="https://github.com/y0ner"><svg class="ico"><use href="#i-gh"/></svg>GitHub @y0ner</a>
+          </div>
+        </div>
+        <div class="opt">
+          <h3 data-i18n="i2.t">Compílala tú mismo</h3>
+          <p data-i18n="i2.p">Con Python 3.12 corre en Windows o Linux. El README explica el modo Supabase y cómo generar el .exe con PyInstaller.</p>
+<pre>git clone https://github.com/y0ner/gestor-judicial.git
+cd gestor-judicial
+pip install -r requirements.txt
+python app.py</pre>
+          <div class="acts"><a class="btn btn-ghost" href="https://github.com/y0ner/gestor-judicial#self-hosting"><span data-i18n="i2.link">Guía de instalación propia</span><svg class="ico"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span data-i18n="ft.a">Gestor Judicial 1.0.0 · Licencia MIT · Hecho por</span> <a href="https://github.com/y0ner">Yoner Isaza</a></p>
+    <p data-i18n="ft.b">Todos los nombres, radicados y juzgados de esta página son ficticios. Sin relación con la Rama Judicial.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var EN={
+    "nav.how":"How it works","nav.features":"Features","nav.shots":"Screenshots","nav.install":"Installation","nav.code":"Source code",
+    "theme.label":"Change theme",
+    "hero.t1":"Today's court notices,","hero.t2":"checked against your cases.",
+    "hero.lead":"Gestor Judicial is a desktop app for law offices. It keeps your cases, client calls and tasks in order, and with one click tells you which of your clients' case numbers appear in the court's status PDF.",
+    "cta.code":"View the code on GitHub","cta.install":"Request an installation",
+    "meta.offline":"Works offline","meta.license":"MIT license",
+    "cross.label":"Example: three case numbers in the court notice match active cases",
+    "doc.sub":"Notice No. 101 · December 1, 2026","doc.strip":"FICTITIOUS DEMO DOCUMENT",
+    "mine.title":"Your cases","mine.count":"3 matches","mine.c1":"Box 3 · No. 4","mine.c2":"Box 1 · No. 2","mine.c3":"Box 4 · No. 2",
+    "st.pending":"Pending notification","st.admitted":"Claim admitted",
+    "cross.fake":"Fictitious data, the same as the repository demo.",
+    "notice.t":"Public demo with fictitious data",
+    "notice.p":"There is no downloadable build. For an official installation, contact me on GitHub or LinkedIn. Or build it yourself with the guide in the repository.",
+    "how.t":"From the notices folder to the client call",
+    "how.p":"Every day courts publish their status notices as PDFs. The app reads them for you and shows only what concerns your cases.",
+    "s1.t":"Save the notices","s1.p":"One folder per court. The app lists the PDFs from newest to oldest using the date in the file name.",
+    "s2.t":"Compare","s2.p":"It extracts the 23-digit case numbers, including ones written in hyphenated groups, and checks them against your active cases.",
+    "s3.t":"Act","s3.p":"Every match is saved to the history. Open the PDF, go to the publications portal, or log the call to the client.",
+    "feat.t":"The office archive, in one window",
+    "feat.p":"Built for a law office's daily work: quick to scan, with the same box numbers as the paper archive.",
+    "f1.t":"Cases organized like the boxes","f1.p":"Institutional, private, powers of attorney and archived, each with its number, box, case number, colored status and notes.",
+    "f1.a":"Search across every field and filter by box.","f1.b":"Add, edit, archive, restore and delete. Case numbers never repeat.","f1.c":"Powers of attorney are promoted to cases once filed.",
+    "f2.t":"Calls and tasks","f2.p":"Log every call from the client's case and keep the office's to-do list.",
+    "f2.a":"Call log with date and details, ready to print.","f2.b":"Pending and completed tasks side by side.",
+    "f3.t":"History and portal search","f3.p":"Matches are saved with their court and file, with totals for today, 7 and 30 days.",
+    "f3.a":"Search by case number, file or court.","f3.b":"One button opens Chrome on the public court publications portal and picks the court for you.",
+    "st.t":"Your data, where you choose","st.p":"The same app, with two ways to store data. Both pass the same test suite.",
+    "m1.tag":"Default","m1.t":"Local, on the same computer","m1.p":"A SQLite file next to the app. No accounts, no setup and no internet.",
+    "m1.a":"The demo starts with 35 fictitious cases.","m1.b":"With GESTOR_DEMO=0 it starts empty, for real data.",
+    "m2.tag":"Optional","m2.t":"Supabase, for the team","m2.p":"Several people sharing the same information, with sign-in and a closed database.",
+    "m2.a":"Only members approved by the administrator get in.","m2.b":"Row level security (RLS) on every table; the migrations ship in the repository.",
+    "g.t":"Screenshots","g.1":"Institutional cases list.","g.2":"Notice comparison with 3 matches.","g.3":"Editing a case.","g.4":"Call log.","g.5":"Pending and completed tasks.","g.6":"Match history.","g.7":"Settings and storage.",
+    "g.note":"Real screenshots of the app with the fictitious demo data, at 1366 × 768.",
+    "i.t":"Want it in your office?","i.p":"The repository is a demo and publishes no installers. There are two ways.",
+    "i1.t":"Official installation","i1.p":"Write to me and we'll get it installed and configured for your office: your courts, your notices folder and, if several people work on it, a database just for your team.",
+    "i2.t":"Build it yourself","i2.p":"With Python 3.12 it runs on Windows or Linux. The README covers the Supabase mode and how to build the .exe with PyInstaller.","i2.link":"Self-hosting guide",
+    "ft.a":"Gestor Judicial 1.0.0 · MIT license · Made by","ft.b":"Every name, case number and court on this page is fictitious. Not affiliated with the Colombian judiciary.",
+    "alt.1":"Institutional cases list with box, case number and status","alt.2":"Notice comparison: Notice No. 101 from Juzgado 02 de Familia gives 3 matches","alt.3":"Editing a case","alt.4":"Call log","alt.5":"Pending and completed tasks","alt.6":"Match history with totals","alt.7":"Settings"
+  };
+  var ES={};
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ES[el.dataset.i18n]=el.textContent;});
+  document.querySelectorAll("[data-i18n-alt]").forEach(function(el){ES[el.dataset.i18nAlt]=el.alt;});
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ES[el.dataset.i18nAria]=el.getAttribute("aria-label");});
+  var TITLES={es:document.title,en:"Gestor Judicial · Cases, calls and court notices in one window"};
+  var lang=document.getElementById("lang");
+  function setLang(l){
+    var d=l==="en"?EN:ES;
+    document.documentElement.lang=l;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){var v=d[el.dataset.i18n];if(v)el.textContent=v;});
+    document.querySelectorAll("[data-i18n-alt]").forEach(function(el){var v=d[el.dataset.i18nAlt];if(v)el.alt=v;});
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){var v=d[el.dataset.i18nAria];if(v)el.setAttribute("aria-label",v);});
+    document.title=TITLES[l];
+    lang.textContent=l==="en"?"ES":"EN";
+    lang.setAttribute("aria-label",l==="en"?"Cambiar el idioma a español":"Change language to English");
+    try{localStorage.setItem("gj-lang",l);}catch(e){}
+  }
+  var saved=null;try{saved=localStorage.getItem("gj-lang");}catch(e){}
+  if(saved==="en"||(!saved&&!/^es\b/i.test(navigator.language||"es")))setLang("en");
+  lang.addEventListener("click",function(){setLang(document.documentElement.lang==="en"?"es":"en");});
+
+  var root=document.documentElement,themeBtn=document.getElementById("theme");
+  var t=null;try{t=localStorage.getItem("gj-theme");}catch(e){}
+  if(t)root.dataset.theme=t;
+  themeBtn.addEventListener("click",function(){
+    var dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme=dark?"light":"dark";
+    try{localStorage.setItem("gj-theme",root.dataset.theme);}catch(e){}
+  });
+
+  /* El cruce: una pasada de lectura sobre el estado; cada radicado que coincide se marca
+     y su proceso aparece a la derecha. Sin JS o con movimiento reducido se ve el resultado final. */
+  var cross=document.getElementById("cross");
+  if(!cross||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var rows=[].slice.call(cross.querySelectorAll(".row")),cases=[].slice.call(cross.querySelectorAll(".case"));
+  var scan=cross.querySelector(".scan"),list=cross.querySelector(".rows");
+  function run(){
+    cross.classList.add("armed");
+    rows.forEach(function(r){r.classList.remove("on");});cases.forEach(function(c){c.classList.remove("on");});
+    var i=0,found=0,step=230;
+    scan.style.opacity="1";
+    (function next(){
+      if(i>=rows.length){scan.animate([{opacity:1},{opacity:0}],{duration:500,fill:"forwards",easing:"cubic-bezier(.16,1,.3,1)"});scan.style.opacity="0";return;}
+      var r=rows[i],top=r.offsetTop;
+      scan.animate([{transform:"translateY("+(scan._y||0)+"px)"},{transform:"translateY("+(top-6)+"px)"}],{duration:step,fill:"forwards",easing:"cubic-bezier(.16,1,.3,1)"});
+      scan._y=top-6;
+      if(r.classList.contains("hit")){setTimeout(function(){r.classList.add("on");if(cases[found])cases[found].classList.add("on");found++;},step*.6);}
+      i++;setTimeout(next,step);
+    })();
+  }
+  var started=false;
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;setTimeout(run,450);io.disconnect();}},{threshold:.4});
+  io.observe(list);
+})();
+</script>
+</body>
+</html>
