@@ -1,0 +1,765 @@
+/* ================================================= */
+/* --- ESTILOS FINALES Y DEFINITIVOS PARA LA TABLA --- */
+/* ================================================= */
+.tabla-procesos {
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+/* --- ESTILOS PARA ETIQUETAS DE ESTADO --- */
+.estado-tag {
+    display: inline-flex;
+    /* Cambiado para alinear emoji y texto */
+    align-items: center;
+    gap: 8px;
+    /* Espacio entre emoji y texto */
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--color-texto-principal);
+    /* Texto oscuro para mejor contraste */
+    white-space: nowrap;
+    /* ¡Estilos restaurados con colores pastel! */
+}
+
+.estado-tag.estado-verde {
+    background-color: var(--color-exito-pastel);
+}
+
+.estado-tag.estado-amarillo {
+    background-color: var(--color-advertencia-pastel);
+}
+
+.estado-tag.estado-rojo {
+    background-color: var(--color-peligro-pastel);
+}
+
+.estado-tag.estado-azul {
+    background-color: var(--color-primario-pastel);
+}
+
+.estado-tag.estado-morado {
+    background-color: var(--color-especial-pastel);
+}
+
+.estado-tag.estado-default {
+    background-color: #e0e0e0;
+    /* Gris claro */
+    color: var(--color-texto-principal);
+}
+
+/* --- FIN DE ESTILOS DE ETIQUETAS --- */
+
+/* Estilo base para celdas (vista normal) con truncado */
+.tabla-procesos th,
+.tabla-procesos td {
+    border: 1px solid var(--color-borde);
+    text-align: left;
+    vertical-align: middle;
+    padding: 8px 10px;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tabla-procesos td {
+    cursor: pointer;
+}
+
+/* Estilo para celdas en MODO EDICIÓN */
+.tabla-procesos tr.modo-edicion td {
+    white-space: normal;
+    /* Desactiva el truncado para ver el contenido editable */
+}
+
+/* Estilo para los INPUTS dentro de la tabla */
+.tabla-procesos .input-editable {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #95a5a6;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+    /* Clave para que no se desborde */
+}
+
+/* Estilo para la celda de ACCIONES en modo edición */
+.tabla-procesos tr.modo-edicion .acciones {
+    text-overflow: clip;
+    overflow: visible;
+}
+
+.tabla-procesos thead {
+    background-color: var(--color-secundario);
+    color: white;
+}
+
+.tabla-procesos thead th {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.tabla-procesos tbody tr {
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, background-color 0.2s;
+}
+
+.tabla-procesos tbody tr:nth-child(even) {
+    background-color: #fcfcfd;
+}
+
+.tabla-procesos tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* --- ANCHOS DE COLUMNA REAJUSTADOS (SOLUCIÓN 1: Radicado más ancho) --- */
+.tabla-procesos th:nth-child(1),
+.tabla-procesos td:nth-child(1) {
+    width: 3%;
+    text-align: center;
+}
+
+/* NUMERO EN CAJA */
+.tabla-procesos th:nth-child(2),
+.tabla-procesos td:nth-child(2) {
+    width: 14%;
+}
+
+/* NOMBRE */
+.tabla-procesos th:nth-child(3),
+.tabla-procesos td:nth-child(3) {
+    width: 14%;
+}
+
+/* TIPO DE PROCESO */
+.tabla-procesos th:nth-child(4),
+.tabla-procesos td:nth-child(4) {
+    width: 4%;
+    text-align: center;
+}
+
+/* LUGAR EN CAJA */
+.tabla-procesos th:nth-child(5),
+.tabla-procesos td:nth-child(5) {
+    width: 17%;
+}
+
+/* RADICADO (más ancho) */
+.tabla-procesos th:nth-child(6),
+.tabla-procesos td:nth-child(6) {
+    width: 17%;
+}
+
+/* ESTADO ACTUAL */
+.tabla-procesos th:nth-child(7),
+.tabla-procesos td:nth-child(7) {
+    width: 7%;
+}
+
+/* ULTIMA ACTUALIZACION */
+.tabla-procesos th:nth-child(8),
+.tabla-procesos td:nth-child(8) {
+    width: 12%;
+}
+
+/* ANOTACIONES (espacio ajustado) */
+
+/* --- ¡CORRECCIÓN DEFINITIVA! Volvemos a un método robusto sin Grid --- */
+/* Se eliminan las reglas de display:grid que rompían la tabla. */
+/* Ahora definimos los anchos directamente en las cabeceras. */
+
+.tabla-procesos th.col-fecha-de-llamada {
+    width: 13%;
+}
+
+.tabla-procesos th.col-radicado {
+    width: 22%;
+}
+
+.tabla-procesos th.col-nombre {
+    width: 18%;
+}
+
+.tabla-procesos th.col-tipo-de-proceso {
+    width: 14%;
+}
+
+.tabla-procesos th.col-numero-en-caja {
+    width: 6%;
+}
+
+.tabla-procesos th.col-lugar-en-caja {
+    width: 6%;
+}
+
+.tabla-procesos th.col-detalles-de-la-llamada {
+    width: 28%;
+    /* ¡Prioridad máxima! */
+}
+
+/* --- ESTILOS PARA LA CELDA DE RADICADO CON BOTÓN DE COPIAR --- */
+.radicado-cell-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 5px;
+}
+
+.radicado-cell-content .radicado-text {
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.copy-icon {
+    font-size: 16px !important;
+    color: var(--color-texto-secundario);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.2s, transform 0.2s;
+    visibility: hidden;
+    /* Oculto por defecto, aparece en hover */
+}
+
+.tabla-procesos td:hover .copy-icon {
+    visibility: visible;
+}
+
+.copy-icon:hover {
+    color: var(--color-primario);
+    transform: scale(1.2);
+}
+
+/* Efecto de zoom en hover para filas en vista de escritorio */
+@media (min-width: 769px) {
+    .tabla-procesos tbody tr:hover {
+        transform: scale(1.015);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+}
+
+/* Contenedor para hacer la tabla desplazable horizontalmente */
+.tabla-responsive-container {
+    overflow-x: auto;
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+    /* Scroll suave en iOS */
+}
+
+/* Media query para transformar la tabla en tarjetas en pantallas más pequeñas */
+@media (max-width: 768px) {
+
+    /* Desactivar el contenedor de scroll horizontal, ya no es necesario */
+    .tabla-responsive-container {
+        overflow-x: hidden;
+    }
+
+    .tabla-responsive-container {
+        overflow-x: hidden;
+    }
+
+    .tabla-procesos,
+    .tabla-procesos tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .tabla-procesos thead {
+        display: none;
+        /* Ocultar cabeceras, se usarán data-labels */
+    }
+
+    /* 1. LA TARJETA: Se encarga del marco exterior */
+    .tabla-procesos tr {
+        display: block;
+        margin-bottom: 20px;
+        /* Aumentamos la separación entre tarjetas */
+        border: 1px solid var(--color-borde);
+        border-radius: var(--borde-radius);
+        box-shadow: var(--sombra-card);
+        background-color: var(--color-card);
+        transition: transform 0.2s, box-shadow 0.2s;
+        padding: 15px;
+        position: relative;
+        /* Necesario para la barra de color */
+        overflow: hidden;
+        /* Para que la barra no se salga de los bordes redondeados */
+    }
+
+
+    /* 2. LOS CAMPOS: Ya no tienen padding ni márgenes complejos */
+    .tabla-procesos td {
+        display: block;
+        text-align: left;
+        white-space: normal;
+        /* --- NUEVO: Tamaño de fuente reducido para móviles --- */
+        font-size: 13px;
+
+        /* LIMPIEZA: Eliminamos padding, márgenes y bordes de aquí */
+        padding: 0;
+        border-bottom: none;
+
+        /* LA LÍNEA QUE LO ARREGLA TODO: */
+        width: 100% !important;
+        /* Anula el 'width: XX%' del estilo de escritorio */
+    }
+
+    /* 3. EL SEPARADOR: Se aplica a todos los campos EXCEPTO al último */
+    .tabla-procesos td:not(:last-child) {
+        border-bottom: 1px solid var(--color-fondo);
+        /* La línea separadora */
+        padding-bottom: 10px;
+        /* Reducido */
+        margin-bottom: 10px;
+        /* Reducido */
+    }
+
+    /*
+       Aunque el hover de la fila se anula, mantenemos el efecto de elevación
+       para la tarjeta completa, que ahora es el <tr>.
+    */
+    .tabla-procesos tr:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 4. LA ETIQUETA: Se mantiene igual */
+    .tabla-procesos td::before {
+        content: attr(data-label);
+        display: block;
+        /* MUY IMPORTANTE: Pone la etiqueta en su propia línea */
+        font-weight: bold;
+        color: var(--color-texto-secundario);
+        font-size: 10px;
+        /* Tamaño fijo más pequeño */
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+
+    /* --- ¡NUEVA MEJORA VISUAL! Barra de color según el estado --- */
+    .tabla-procesos tr::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        /* Grosor de la barra */
+    }
+
+    .tabla-procesos tr.card-border-verde::before {
+        background-color: var(--color-exito);
+    }
+
+    .tabla-procesos tr.card-border-amarillo::before {
+        background-color: var(--color-advertencia);
+    }
+
+    .tabla-procesos tr.card-border-rojo::before {
+        background-color: var(--color-peligro);
+    }
+
+    .tabla-procesos tr.card-border-azul::before {
+        background-color: var(--color-primario);
+    }
+
+    .tabla-procesos tr.card-border-morado::before {
+        background-color: var(--color-especial);
+    }
+
+    .tabla-procesos tr.card-border-default::before {
+        background-color: #bdc3c7;
+    }
+
+    /* Gris para default */
+}
+/* ================================================= */
+/* --- ESTILOS FINALES Y DEFINITIVOS PARA LA TABLA --- */
+/* ================================================= */
+.tabla-procesos {
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+/* --- ESTILOS PARA ETIQUETAS DE ESTADO --- */
+.estado-tag {
+    display: inline-flex;
+    /* Cambiado para alinear emoji y texto */
+    align-items: center;
+    gap: 8px;
+    /* Espacio entre emoji y texto */
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: 600; /* Un poco más grueso */
+    white-space: nowrap;
+}
+
+.estado-tag.estado-verde {
+    background-color: var(--color-exito-pastel);
+    color: var(--color-exito-texto);
+}
+
+.estado-tag.estado-amarillo {
+    background-color: var(--color-advertencia-pastel);
+    color: var(--color-advertencia-texto);
+}
+
+.estado-tag.estado-rojo {
+    background-color: var(--color-peligro-pastel);
+    color: var(--color-peligro-texto);
+}
+
+.estado-tag.estado-azul {
+    background-color: var(--color-primario-pastel);
+    color: var(--color-primario-texto);
+}
+
+.estado-tag.estado-morado {
+    background-color: var(--color-especial-pastel);
+    color: var(--color-especial-texto);
+}
+
+.estado-tag.estado-default {
+    background-color: #f3f4f6; /* Gris muy claro */
+    color: var(--color-texto-principal);
+}
+
+/* --- FIN DE ESTILOS DE ETIQUETAS --- */
+
+/* Estilo base para celdas (vista normal) con truncado */
+.tabla-procesos th,
+.tabla-procesos td {
+    border-bottom: 1px solid var(--color-borde); /* Solo borde inferior */
+    text-align: left;
+    vertical-align: middle;
+    padding: 8px 10px;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.tabla-procesos th {
+    border-top: 1px solid var(--color-borde);
+    padding: 12px 10px; /* Más padding vertical */
+}
+
+
+.tabla-procesos td {
+    cursor: pointer;
+}
+
+/* Estilo para celdas en MODO EDICIÓN */
+.tabla-procesos tr.modo-edicion td {
+    white-space: normal;
+    /* Desactiva el truncado para ver el contenido editable */
+}
+
+/* Estilo para los INPUTS dentro de la tabla */
+.tabla-procesos .input-editable {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #95a5a6;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+    /* Clave para que no se desborde */
+}
+
+/* Estilo para la celda de ACCIONES en modo edición */
+.tabla-procesos tr.modo-edicion .acciones {
+    text-overflow: clip;
+    overflow: visible;
+}
+
+.tabla-procesos thead {
+    background-color: var(--color-secundario);
+    color: #f9fafb;
+}
+
+.tabla-procesos thead th {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.tabla-procesos tbody tr {
+    transition: background-color 0.2s;
+}
+
+/* Prevenir animaciones conflictivas cuando se está eliminando */
+.tabla-procesos tbody tr.removing {
+    animation: none !important;
+    transition: none !important;
+}
+
+.tabla-procesos tbody tr:nth-child(even) {
+    background-color: #fcfcfd;
+}
+
+/* Hover más sutil */
+.tabla-procesos tbody tr:hover {
+    background-color: var(--color-primario-pastel);
+}
+
+/* --- ANCHOS DE COLUMNA REAJUSTADOS (SOLUCIÓN 1: Radicado más ancho) --- */
+.tabla-procesos th:nth-child(1),
+.tabla-procesos td:nth-child(1) {
+    width: 3%;
+    text-align: center;
+}
+
+/* NUMERO EN CAJA */
+.tabla-procesos th:nth-child(2),
+.tabla-procesos td:nth-child(2) {
+    width: 14%;
+}
+
+/* NOMBRE */
+.tabla-procesos th:nth-child(3),
+.tabla-procesos td:nth-child(3) {
+    width: 14%;
+}
+
+/* TIPO DE PROCESO */
+.tabla-procesos th:nth-child(4),
+.tabla-procesos td:nth-child(4) {
+    width: 4%;
+    text-align: center;
+}
+
+/* LUGAR EN CAJA */
+.tabla-procesos th:nth-child(5),
+.tabla-procesos td:nth-child(5) {
+    width: 17%;
+}
+
+/* RADICADO (más ancho) */
+.tabla-procesos th:nth-child(6),
+.tabla-procesos td:nth-child(6) {
+    width: 17%;
+}
+
+/* ESTADO ACTUAL */
+.tabla-procesos th:nth-child(7),
+.tabla-procesos td:nth-child(7) {
+    width: 7%;
+}
+
+/* ULTIMA ACTUALIZACION */
+.tabla-procesos th:nth-child(8),
+.tabla-procesos td:nth-child(8) {
+    width: 12%;
+}
+
+/* ANOTACIONES (espacio ajustado) */
+
+/* --- ¡CORRECCIÓN DEFINITIVA! Volvemos a un método robusto sin Grid --- */
+/* Se eliminan las reglas de display:grid que rompían la tabla. */
+/* Ahora definimos los anchos directamente en las cabeceras. */
+
+.tabla-procesos th.col-fecha-de-llamada {
+    width: 13%;
+}
+
+.tabla-procesos th.col-radicado {
+    width: 22%;
+}
+
+.tabla-procesos th.col-nombre {
+    width: 18%;
+}
+
+.tabla-procesos th.col-tipo-de-proceso {
+    width: 14%;
+}
+
+.tabla-procesos th.col-numero-en-caja {
+    width: 6%;
+}
+
+.tabla-procesos th.col-lugar-en-caja {
+    width: 6%;
+}
+
+.tabla-procesos th.col-detalles-de-la-llamada {
+    width: 28%;
+    /* ¡Prioridad máxima! */
+}
+
+/* --- ESTILOS PARA LA CELDA DE RADICADO CON BOTÓN DE COPIAR --- */
+.radicado-cell-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 5px;
+}
+
+.radicado-cell-content .radicado-text {
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.copy-icon {
+    font-size: 16px !important;
+    color: var(--color-texto-secundario);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.2s, transform 0.2s;
+    visibility: hidden;
+    /* Oculto por defecto, aparece en hover */
+}
+
+.tabla-procesos td:hover .copy-icon {
+    visibility: visible;
+}
+
+.copy-icon:hover {
+    color: var(--color-primario);
+    transform: scale(1.2);
+}
+
+/* Contenedor para hacer la tabla desplazable horizontalmente */
+.tabla-responsive-container {
+    overflow-x: auto;
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+    /* Scroll suave en iOS */
+}
+
+/* Media query para transformar la tabla en tarjetas en pantallas más pequeñas */
+@media (max-width: 768px) {
+
+    /* Desactivar el contenedor de scroll horizontal, ya no es necesario */
+    .tabla-responsive-container {
+        overflow-x: hidden;
+    }
+
+    .tabla-responsive-container {
+        overflow-x: hidden;
+    }
+
+    .tabla-procesos,
+    .tabla-procesos tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .tabla-procesos thead {
+        display: none;
+        /* Ocultar cabeceras, se usarán data-labels */
+    }
+
+    /* 1. LA TARJETA: Se encarga del marco exterior */
+    .tabla-procesos tr {
+        display: block;
+        margin-bottom: 20px;
+        /* Aumentamos la separación entre tarjetas */
+        border: 1px solid var(--color-borde);
+        border-radius: var(--borde-radius);
+        box-shadow: var(--sombra-card);
+        background-color: var(--color-card);
+        transition: transform 0.2s, box-shadow 0.2s;
+        padding: 15px;
+        position: relative;
+        /* Necesario para la barra de color */
+        overflow: hidden;
+        /* Para que la barra no se salga de los bordes redondeados */
+    }
+
+
+    /* 2. LOS CAMPOS: Ya no tienen padding ni márgenes complejos */
+    .tabla-procesos td {
+        display: block;
+        text-align: left;
+        white-space: normal;
+        /* --- NUEVO: Tamaño de fuente reducido para móviles --- */
+        font-size: 13px;
+
+        /* LIMPIEZA: Eliminamos padding, márgenes y bordes de aquí */
+        padding: 0;
+        border-bottom: none;
+
+        /* LA LÍNEA QUE LO ARREGLA TODO: */
+        width: 100% !important;
+        /* Anula el 'width: XX%' del estilo de escritorio */
+    }
+
+    /* 3. EL SEPARADOR: Se aplica a todos los campos EXCEPTO al último */
+    .tabla-procesos td:not(:last-child) {
+        border-bottom: 1px solid var(--color-fondo);
+        /* La línea separadora */
+        padding-bottom: 10px;
+        /* Reducido */
+        margin-bottom: 10px;
+        /* Reducido */
+    }
+
+    /*
+       Aunque el hover de la fila se anula, mantenemos el efecto de elevación
+       para la tarjeta completa, que ahora es el <tr>.
+    */
+    .tabla-procesos tr:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 4. LA ETIQUETA: Se mantiene igual */
+    .tabla-procesos td::before {
+        content: attr(data-label);
+        display: block;
+        /* MUY IMPORTANTE: Pone la etiqueta en su propia línea */
+        font-weight: bold;
+        color: var(--color-texto-secundario);
+        font-size: 10px;
+        /* Tamaño fijo más pequeño */
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+
+    /* --- ¡NUEVA MEJORA VISUAL! Barra de color según el estado --- */
+    .tabla-procesos tr::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        /* Grosor de la barra */
+    }
+
+    .tabla-procesos tr.card-border-verde::before {
+        background-color: var(--color-exito);
+    }
+
+    .tabla-procesos tr.card-border-amarillo::before {
+        background-color: var(--color-advertencia);
+    }
+
+    .tabla-procesos tr.card-border-rojo::before {
+        background-color: var(--color-peligro);
+    }
+
+    .tabla-procesos tr.card-border-azul::before {
+        background-color: var(--color-primario);
+    }
+
+    .tabla-procesos tr.card-border-morado::before {
+        background-color: var(--color-especial);
+    }
+
+    .tabla-procesos tr.card-border-default::before {
+        background-color: #bdc3c7;
+    }
+
+    /* Gris para default */
+}

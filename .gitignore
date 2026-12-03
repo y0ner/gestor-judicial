@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Datos locales: nunca se versionan
+.env
+.env.*
+!.env.example
+config.json
+*.db
+*.db-journal
+*.sqlite
+*.pem
+
+# PyInstaller
+build/
+dist/
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# Editor y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Vercel
+website/.vercel/

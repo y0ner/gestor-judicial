@@ -1,0 +1,151 @@
+/* --- HEADER --- */
+.header {
+    background-color: var(--color-secundario);
+    color: white;
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1050;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo h1 {
+    font-size: 1.5em;
+    margin: 0 0 0 10px;
+}
+
+.logo .material-icons {
+    font-size: 2.2em;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+/* --- INDICADOR DE SINCRONIZACIÓN --- */
+#sync-status {
+    width: 12px;
+    height: 12px;
+    background-color: var(--color-advertencia);
+    border-radius: 50%;
+    margin-left: 15px;
+    animation: pulse 1.5s infinite;
+}
+
+#sync-status.synced {
+    background-color: var(--color-exito);
+    animation: none;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(243, 156, 18, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(243, 156, 18, 0);
+    }
+}
+
+/* --- FIN INDICADOR --- */
+
+nav li {
+    margin-left: 20px;
+}
+
+nav .nav-link {
+    color: white;
+    text-decoration: none;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    border-radius: var(--borde-radius);
+    transition: background-color 0.3s, color 0.3s;
+    position: relative;
+}
+
+nav .nav-link .material-icons {
+    margin-right: 8px;
+}
+
+nav .nav-link:hover {
+    background-color: var(--color-terciario);
+    color: white;
+}
+
+nav .nav-link.active {
+    background-color: var(--color-peligro);
+    color: white;
+    font-weight: 700;
+}
+
+nav .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 15px;
+    right: 15px;
+    height: 3px;
+    background-color: #ffcccc;
+}
+
+nav .nav-link:hover .material-icons {
+    transform: scale(1.15) translateY(-2px);
+}
+
+/* Efecto especial de giro para botón de recargar */
+#btn-refresh:hover .material-icons {
+    transform: rotate(360deg);
+}
+.nav-text-loading {
+    display: none;
+}
+
+.nav-link-loading .nav-text-original {
+    display: none;
+}
+
+.nav-link-loading .nav-text-loading {
+    display: inline;
+}
+
+.nav-link-loading {
+    cursor: wait;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-terciario);
+}
+
+.nav-link-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 150%;
+    height: 100%;
+    background: linear-gradient(to right, transparent 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%);
+    animation: shimmer 1.8s infinite;
+}
+
+@keyframes shimmer {
+    100% {
+        left: 150%;
+    }
+}

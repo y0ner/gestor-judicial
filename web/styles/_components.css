@@ -1,0 +1,312 @@
+/* --- TARJETAS (CARDS) --- */
+.card {
+    background-color: var(--color-card);
+    border-radius: 12px;
+    /* Bordes más redondeados */
+    box-shadow: var(--sombra-card);
+    padding: 30px;
+    /* Más espaciado interno */
+    margin-bottom: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--color-borde);
+    /* Borde sutil */
+    animation: card-fade-in 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-card-hover);
+}
+
+/* Desactiva el hover en la tarjeta que contiene la tabla para evitar conflictos */
+#vista-listado-procesos .card:hover {
+    transform: none;
+    box-shadow: var(--sombra-card);
+}
+
+.card h3,
+.card h2 {
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    color: var(--color-texto-principal);
+    animation: slide-in-left 0.5s ease-out forwards;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.card h3:hover,
+.card h2:hover {
+    transform: translateY(-2px);
+}
+
+.card h3 .material-icons,
+.card h2 .material-icons {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card:hover h3 .material-icons,
+.card:hover h2 .material-icons {
+    transform: scale(1.15) translateY(-2px);
+}
+    margin-right: 10px;
+    color: var(--color-primario);
+}
+
+/* --- FORMULARIOS Y CONTROLES GENERALES --- */
+input[type="text"],
+input[type="url"],
+input[type="number"],
+input[type="search"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    /* Más padding */
+    border: 1px solid var(--color-borde);
+    border-radius: var(--borde-radius);
+    box-sizing: border-box;
+    font-size: 15px;
+    font-family: var(--fuente-principal);
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+select {
+    min-width: 250px;
+}
+
+/* --- NUEVO: Estilo más limpio para inputs --- */
+input,
+select,
+textarea {
+    background-color: #f9fafb;
+    /* Fondo ligeramente gris */
+    border: 1px solid #f9fafb;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    transform: translateY(-1px);
+}
+
+.form-group {
+    margin: 15px 0;
+    animation: fade-slide-up 0.5s ease-out forwards;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Separador moderno para reemplazar <hr> */
+.config-form hr {
+    border: none;
+    border-top: 1px solid var(--color-borde);
+    margin: 30px 0;
+    animation: fade-slide-up 0.5s ease-out forwards;
+}
+
+/* Estilo para inputs con botón al lado */
+.input-con-boton {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    /* Cambiado para que el input y el botón tengan la misma altura */
+    animation: fade-slide-up 0.5s ease-out forwards;
+}
+
+.input-con-boton input {
+    flex-grow: 1;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: none;
+}
+
+.input-con-boton button {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-grid .form-group {
+    margin: 0;
+}
+
+.form-grid .grid-col-span-2 {
+    grid-column: span 2;
+}
+
+/* --- BOTONES --- */
+/* Sistema de botones unificado y profesional */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--borde-radius);
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* --- ¡NUEVO! Estilo para el botón de imprimir como icono --- */
+#btn-imprimir-llamadas {
+    width: 44px;
+    /* Ancho fijo para hacerlo cuadrado */
+    height: 44px;
+    /* Altura fija */
+    padding: 0;
+    /* Eliminar padding para que el icono se centre */
+    margin-left: 10px;
+    /* Espacio a la izquierda */
+    flex-shrink: 0;
+    /* Evita que se encoja */
+}
+
+
+.btn .material-icons {
+    font-size: 1.2em;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn:hover .material-icons {
+    transform: scale(1.15) translateY(-2px);
+}
+
+/* Colores de botones */
+.btn-primary {
+    background-color: var(--color-primario);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primario-hover);
+}
+
+.btn-web-automation {
+    background-color: var(--color-primario);
+}
+
+.btn-web-automation:hover {
+    background-color: var(--color-primario-hover);
+}
+
+/* Botón secundario con color sólido (para Filtrar por Caja) */
+.btn-secondary {
+    background-color: var(--color-terciario);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-secundario);
+}
+
+.btn-folder-select {
+    background-color: var(--color-terciario);
+}
+
+.btn-folder-select:hover {
+    background-color: var(--color-secundario);
+}
+
+.btn-success {
+    background-color: var(--color-exito);
+}
+
+.btn-success:hover {
+    background-color: #15803d;
+}
+
+.btn-danger {
+    background-color: var(--color-peligro);
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+
+.btn-warning {
+    background-color: var(--color-advertencia);
+}
+
+.btn-warning:hover {
+    background-color: #d97706;
+}
+
+/* Tamaños de botones */
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 13px;
+    gap: 5px;
+}
+
+.btn-sm .material-icons {
+    font-size: 1.1em;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-sm:hover .material-icons {
+    transform: scale(1.15) translateY(-2px);
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+.btn-icon .material-icons {
+    font-size: 20px;
+    margin: 0;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-icon:hover .material-icons {
+    transform: scale(1.15) translateY(-2px);
+}

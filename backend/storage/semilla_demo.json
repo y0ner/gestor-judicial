@@ -1,0 +1,1232 @@
+{
+ "_nota": "Datos ficticios de demostración. Personas inventadas; los radicados usan el código de municipio 99999, que no existe.",
+ "cajas": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "estados": [
+  {
+   "estado": "Demanda admitida",
+   "color": "verde"
+  },
+  {
+   "estado": "Pendiente de notificación",
+   "color": "amarillo"
+  },
+  {
+   "estado": "Audiencia programada",
+   "color": "azul"
+  },
+  {
+   "estado": "Sentencia proferida",
+   "color": "morado"
+  },
+  {
+   "estado": "Requiere actuación urgente",
+   "color": "rojo"
+  },
+  {
+   "estado": "En espera de respuesta",
+   "color": "default"
+  }
+ ],
+ "procesos": [
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 1,
+   "caja": 1,
+   "nombre": "Natalia Figueroa Cárdenas",
+   "tipo_proceso": "Monitorio",
+   "radicado": "99999400300120240047200",
+   "estado_actual": "Requiere actuación urgente",
+   "anotaciones": "Audiencia inicial fijada; confirmar asistencia.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-20T11:00:00-05:00"
+  },
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 2,
+   "caja": 1,
+   "nombre": "David Trujillo Montoya",
+   "tipo_proceso": "Unión marital de hecho",
+   "radicado": "99999311000220240008900",
+   "estado_actual": "Demanda admitida",
+   "anotaciones": "",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-05T13:30:00-05:00"
+  },
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 3,
+   "caja": 1,
+   "nombre": "Simón Urrego Ocampo",
+   "tipo_proceso": "Sucesión intestada",
+   "radicado": "99999311000220260035600",
+   "estado_actual": "Requiere actuación urgente",
+   "anotaciones": "Solicitar certificado de tradición actualizado.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-16T09:45:00-05:00"
+  },
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 4,
+   "caja": 1,
+   "nombre": "Victoria Cifuentes Mejía",
+   "tipo_proceso": "Pertenencia",
+   "radicado": "99999400300120240018800",
+   "estado_actual": "Pendiente de notificación",
+   "anotaciones": "Solicitar certificado de tradición actualizado.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-28T15:45:00-05:00"
+  },
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 1,
+   "caja": 2,
+   "nombre": "Carolina Pineda Henao",
+   "tipo_proceso": "Sucesión intestada",
+   "radicado": "99999311000220230006000",
+   "estado_actual": "En espera de respuesta",
+   "anotaciones": "Solicitar certificado de tradición actualizado.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-11T14:30:00-05:00"
+  },
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 2,
+   "caja": 2,
+   "nombre": "Alejandra Sarmiento Duarte",
+   "tipo_proceso": "Regulación de visitas",
+   "radicado": "99999311000220260008700",
+   "estado_actual": "Audiencia programada",
+   "anotaciones": "",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-28T08:45:00-05:00"
+  },
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 3,
+   "caja": 2,
+   "nombre": "Carolina Sarmiento Figueroa",
+   "tipo_proceso": "Restitución de inmueble arrendado",
+   "radicado": "99999400300120260028400",
+   "estado_actual": "En espera de respuesta",
+   "anotaciones": "Pendiente copia de la cédula del demandado.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-06T09:30:00-05:00"
+  },
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 4,
+   "caja": 2,
+   "nombre": "Natalia Arango Rincón",
+   "tipo_proceso": "Sucesión intestada",
+   "radicado": "99999311000220240035200",
+   "estado_actual": "Sentencia proferida",
+   "anotaciones": "Revisar notificación por aviso.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-05T10:45:00-05:00"
+  },
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 1,
+   "caja": 3,
+   "nombre": "Lucía Restrepo Zuluaga",
+   "tipo_proceso": "Sucesión intestada",
+   "radicado": "99999311000220260017000",
+   "estado_actual": "Demanda admitida",
+   "anotaciones": "Se envió oficio a la entidad pagadora.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-22T14:45:00-05:00"
+  },
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 2,
+   "caja": 3,
+   "nombre": "Elena Arango Lozano",
+   "tipo_proceso": "Responsabilidad civil extracontractual",
+   "radicado": "99999400300120250047100",
+   "estado_actual": "Audiencia programada",
+   "anotaciones": "Se radicó memorial de impulso procesal.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-09T09:45:00-05:00"
+  },
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 3,
+   "caja": 3,
+   "nombre": "Luisa Trujillo Rincón",
+   "tipo_proceso": "Divorcio de mutuo acuerdo",
+   "radicado": "99999311000220230006400",
+   "estado_actual": "Pendiente de notificación",
+   "anotaciones": "",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-28T13:45:00-05:00"
+  },
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 4,
+   "caja": 3,
+   "nombre": "Mateo Pineda Duarte",
+   "tipo_proceso": "Regulación de visitas",
+   "radicado": "99999311000220260027100",
+   "estado_actual": "Pendiente de notificación",
+   "anotaciones": "Cliente aporta documentos completos.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-21T12:30:00-05:00"
+  },
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 1,
+   "caja": 4,
+   "nombre": "Luisa Duarte Ruiz",
+   "tipo_proceso": "Verbal sumario",
+   "radicado": "99999400300120260021700",
+   "estado_actual": "En espera de respuesta",
+   "anotaciones": "Se envió oficio a la entidad pagadora.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-05T14:30:00-05:00"
+  },
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 2,
+   "caja": 4,
+   "nombre": "Esteban Pineda Aristizábal",
+   "tipo_proceso": "Aumento de cuota alimentaria",
+   "radicado": "99999311000220230039900",
+   "estado_actual": "Pendiente de notificación",
+   "anotaciones": "Cliente aporta documentos completos.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-24T13:00:00-05:00"
+  },
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 3,
+   "caja": 4,
+   "nombre": "Carolina Restrepo Ocampo",
+   "tipo_proceso": "Alimentos",
+   "radicado": "99999311000220230029000",
+   "estado_actual": "Requiere actuación urgente",
+   "anotaciones": "Se radicó memorial de impulso procesal.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-17T14:15:00-05:00"
+  },
+  {
+   "hoja": "Procesos Institucionales",
+   "numero": 4,
+   "caja": 4,
+   "nombre": "David Castaño Quintero",
+   "tipo_proceso": "Ejecutivo singular",
+   "radicado": "99999400300120230011000",
+   "estado_actual": "Requiere actuación urgente",
+   "anotaciones": "Pendiente copia de la cédula del demandado.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-13T15:30:00-05:00"
+  },
+  {
+   "hoja": "Procesos Particulares",
+   "numero": 1,
+   "caja": 10,
+   "nombre": "Gonzalo Lozano Jaramillo",
+   "tipo_proceso": "Sucesión intestada",
+   "radicado": "99999311000220260017900",
+   "estado_actual": "Demanda admitida",
+   "anotaciones": "",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-04T14:45:00-05:00"
+  },
+  {
+   "hoja": "Procesos Particulares",
+   "numero": 2,
+   "caja": 10,
+   "nombre": "Rafael Ocampo Figueroa",
+   "tipo_proceso": "Verbal sumario",
+   "radicado": "99999400300120230040100",
+   "estado_actual": "Audiencia programada",
+   "anotaciones": "Audiencia inicial fijada; confirmar asistencia.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-10T10:30:00-05:00"
+  },
+  {
+   "hoja": "Procesos Particulares",
+   "numero": 3,
+   "caja": 10,
+   "nombre": "Mateo Peñaloza Escobar",
+   "tipo_proceso": "Sucesión intestada",
+   "radicado": "99999311000220250020100",
+   "estado_actual": "Sentencia proferida",
+   "anotaciones": "Pendiente copia de la cédula del demandado.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-22T11:15:00-05:00"
+  },
+  {
+   "hoja": "Procesos Particulares",
+   "numero": 4,
+   "caja": 10,
+   "nombre": "Nicolás Rincón Bermúdez",
+   "tipo_proceso": "Verbal sumario",
+   "radicado": "99999400300120230038900",
+   "estado_actual": "En espera de respuesta",
+   "anotaciones": "Revisar notificación por aviso.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-03T13:30:00-05:00"
+  },
+  {
+   "hoja": "Procesos Particulares",
+   "numero": 5,
+   "caja": 10,
+   "nombre": "Daniela Londoño Sarmiento",
+   "tipo_proceso": "Sucesión intestada",
+   "radicado": "99999311000220230047200",
+   "estado_actual": "Sentencia proferida",
+   "anotaciones": "Revisar notificación por aviso.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-25T14:00:00-05:00"
+  },
+  {
+   "hoja": "Procesos Particulares",
+   "numero": 6,
+   "caja": 10,
+   "nombre": "Gonzalo Benavides Duarte",
+   "tipo_proceso": "Restitución de inmueble arrendado",
+   "radicado": "99999400300120250028100",
+   "estado_actual": "Sentencia proferida",
+   "anotaciones": "Audiencia inicial fijada; confirmar asistencia.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-25T11:30:00-05:00"
+  },
+  {
+   "hoja": "Procesos Particulares",
+   "numero": 1,
+   "caja": 9,
+   "nombre": "Martín Montoya Duarte",
+   "tipo_proceso": "Divorcio de mutuo acuerdo",
+   "radicado": "99999311000220240026800",
+   "estado_actual": "Requiere actuación urgente",
+   "anotaciones": "Pendiente copia de la cédula del demandado.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-26T16:00:00-05:00"
+  },
+  {
+   "hoja": "Procesos Particulares",
+   "numero": 2,
+   "caja": 9,
+   "nombre": "Isabela Lozano Ruiz",
+   "tipo_proceso": "Pertenencia",
+   "radicado": "99999400300120260008700",
+   "estado_actual": "Requiere actuación urgente",
+   "anotaciones": "Se radicó memorial de impulso procesal.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-09T12:00:00-05:00"
+  },
+  {
+   "hoja": "Procesos Particulares",
+   "numero": 3,
+   "caja": 9,
+   "nombre": "Daniela Pineda Ocampo",
+   "tipo_proceso": "Alimentos",
+   "radicado": "99999311000220230002600",
+   "estado_actual": "En espera de respuesta",
+   "anotaciones": "",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-26T08:00:00-05:00"
+  },
+  {
+   "hoja": "Procesos Particulares",
+   "numero": 4,
+   "caja": 9,
+   "nombre": "Elena Duarte Quintero",
+   "tipo_proceso": "Acción de tutela",
+   "radicado": "",
+   "estado_actual": "En espera de respuesta",
+   "anotaciones": "Proceso especial sin radicado: tutela por derecho de petición.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-26T10:00:00-05:00"
+  },
+  {
+   "hoja": "Poderes",
+   "numero": null,
+   "caja": null,
+   "nombre": "Alejandra Galeano Valderrama",
+   "tipo_proceso": "Divorcio de mutuo acuerdo",
+   "radicado": "",
+   "estado_actual": "",
+   "anotaciones": "",
+   "id_poder": "P-1771952270858",
+   "fecha_ultima": "2026-11-12T16:00:00-05:00"
+  },
+  {
+   "hoja": "Poderes",
+   "numero": null,
+   "caja": null,
+   "nombre": "Andrés Ocampo Zuluaga",
+   "tipo_proceso": "Alimentos",
+   "radicado": "",
+   "estado_actual": "",
+   "anotaciones": "",
+   "id_poder": "P-1755646619184",
+   "fecha_ultima": "2026-11-12T10:00:00-05:00"
+  },
+  {
+   "hoja": "Poderes",
+   "numero": null,
+   "caja": null,
+   "nombre": "Carolina Velásquez Rincón",
+   "tipo_proceso": "Alimentos",
+   "radicado": "",
+   "estado_actual": "",
+   "anotaciones": "",
+   "id_poder": "P-1773373245487",
+   "fecha_ultima": "2026-11-18T09:00:00-05:00"
+  },
+  {
+   "hoja": "Poderes",
+   "numero": null,
+   "caja": null,
+   "nombre": "Gabriela Zuluaga Sarmiento",
+   "tipo_proceso": "Restitución de inmueble arrendado",
+   "radicado": "",
+   "estado_actual": "",
+   "anotaciones": "",
+   "id_poder": "P-1718480332959",
+   "fecha_ultima": "2026-11-25T12:00:00-05:00"
+  },
+  {
+   "hoja": "Poderes",
+   "numero": null,
+   "caja": null,
+   "nombre": "Laura Benavides Lozano",
+   "tipo_proceso": "Ejecutivo singular",
+   "radicado": "",
+   "estado_actual": "",
+   "anotaciones": "",
+   "id_poder": "P-1713021478067",
+   "fecha_ultima": "2026-11-11T13:00:00-05:00"
+  },
+  {
+   "hoja": "Archivados",
+   "categoria": "institucional",
+   "numero": 1,
+   "caja": 8,
+   "nombre": "Alejandra Duarte Castaño",
+   "tipo_proceso": "Liquidación de sociedad conyugal",
+   "radicado": "99999311000220220005300",
+   "estado_actual": "Sentencia proferida",
+   "anotaciones": "Archivado: proceso terminado.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-07T09:00:00-05:00"
+  },
+  {
+   "hoja": "Archivados",
+   "categoria": "particular",
+   "numero": 2,
+   "caja": 8,
+   "nombre": "Manuela Trujillo Urrego",
+   "tipo_proceso": "Regulación de visitas",
+   "radicado": "99999311000220230026900",
+   "estado_actual": "Sentencia proferida",
+   "anotaciones": "Archivado: proceso terminado.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-11T09:00:00-05:00"
+  },
+  {
+   "hoja": "Archivados",
+   "categoria": "particular",
+   "numero": 3,
+   "caja": 8,
+   "nombre": "Tomás Peñaloza Escobar",
+   "tipo_proceso": "Responsabilidad civil extracontractual",
+   "radicado": "99999400300120220006900",
+   "estado_actual": "Sentencia proferida",
+   "anotaciones": "Archivado: proceso terminado.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-14T09:00:00-05:00"
+  },
+  {
+   "hoja": "Archivados",
+   "categoria": "institucional",
+   "numero": 4,
+   "caja": 8,
+   "nombre": "Simón Salcedo Osorio",
+   "tipo_proceso": "Ejecutivo singular",
+   "radicado": "99999400300120230015400",
+   "estado_actual": "Sentencia proferida",
+   "anotaciones": "Archivado: proceso terminado.",
+   "id_poder": "",
+   "fecha_ultima": "2026-11-08T09:00:00-05:00"
+  }
+ ],
+ "llamadas": [
+  {
+   "proceso_radicado": "99999311000220240026800",
+   "fecha_llamada": "2026-11-15T09:50:00-05:00",
+   "radicado": "99999311000220240026800",
+   "nombre": "Martín Montoya Duarte",
+   "tipo_proceso": "Divorcio de mutuo acuerdo",
+   "numero": 1,
+   "caja": 9,
+   "detalles": "Se le informó que la demanda fue admitida y que debe esperar la notificación."
+  },
+  {
+   "proceso_radicado": "99999400300120260021700",
+   "fecha_llamada": "2026-11-21T10:05:00-05:00",
+   "radicado": "99999400300120260021700",
+   "nombre": "Luisa Duarte Ruiz",
+   "tipo_proceso": "Verbal sumario",
+   "numero": 1,
+   "caja": 4,
+   "detalles": "Pregunta por la fecha de la audiencia; se le confirmó la hora y el lugar."
+  },
+  {
+   "proceso_radicado": "99999311000220240035200",
+   "fecha_llamada": "2026-11-23T17:50:00-05:00",
+   "radicado": "99999311000220240035200",
+   "nombre": "Natalia Arango Rincón",
+   "tipo_proceso": "Sucesión intestada",
+   "numero": 4,
+   "caja": 2,
+   "detalles": "Se le pidió traer el registro civil de nacimiento actualizado."
+  },
+  {
+   "proceso_radicado": "99999400300120240047200",
+   "fecha_llamada": "2026-11-24T13:05:00-05:00",
+   "radicado": "99999400300120240047200",
+   "nombre": "Natalia Figueroa Cárdenas",
+   "tipo_proceso": "Monitorio",
+   "numero": 1,
+   "caja": 1,
+   "detalles": "Informa cambio de número de celular y de dirección."
+  },
+  {
+   "proceso_radicado": "99999311000220260017000",
+   "fecha_llamada": "2026-11-20T08:05:00-05:00",
+   "radicado": "99999311000220260017000",
+   "nombre": "Lucía Restrepo Zuluaga",
+   "tipo_proceso": "Sucesión intestada",
+   "numero": 1,
+   "caja": 3,
+   "detalles": "Se explicó el auto publicado en el estado; no requiere acción por ahora."
+  },
+  {
+   "proceso_radicado": "99999400300120230040100",
+   "fecha_llamada": "2026-11-29T14:20:00-05:00",
+   "radicado": "99999400300120230040100",
+   "nombre": "Rafael Ocampo Figueroa",
+   "tipo_proceso": "Verbal sumario",
+   "numero": 2,
+   "caja": 10,
+   "detalles": "Solicita cita para revisar la cuota alimentaria."
+  },
+  {
+   "proceso_radicado": "99999400300120250028100",
+   "fecha_llamada": "2026-11-23T09:35:00-05:00",
+   "radicado": "99999400300120250028100",
+   "nombre": "Gonzalo Benavides Duarte",
+   "tipo_proceso": "Restitución de inmueble arrendado",
+   "numero": 6,
+   "caja": 10,
+   "detalles": "Confirma que ya pagó el arancel de notificación."
+  },
+  {
+   "proceso_radicado": "99999400300120240018800",
+   "fecha_llamada": "2026-11-11T11:05:00-05:00",
+   "radicado": "99999400300120240018800",
+   "nombre": "Victoria Cifuentes Mejía",
+   "tipo_proceso": "Pertenencia",
+   "numero": 4,
+   "caja": 1,
+   "detalles": "Pregunta si ya hay sentencia; se le explicó el término para fallar."
+  }
+ ],
+ "tareas": [
+  {
+   "texto": "Revisar el estado del Juzgado 02 de Familia de hoy",
+   "estado": "Pendiente"
+  },
+  {
+   "texto": "Llamar a los clientes con audiencia esta semana",
+   "estado": "Pendiente"
+  },
+  {
+   "texto": "Radicar memorial de impulso en el proceso de la caja 3",
+   "estado": "Pendiente"
+  },
+  {
+   "texto": "Actualizar los poderes firmados en la carpeta física",
+   "estado": "Pendiente"
+  },
+  {
+   "texto": "Enviar oficio a la entidad pagadora",
+   "estado": "Completada"
+  },
+  {
+   "texto": "Escanear los documentos de la caja 10",
+   "estado": "Completada"
+  }
+ ],
+ "historial": [
+  {
+   "radicado": "99999400300120260021700",
+   "juzgado": "Juzgado 01 Civil Municipal",
+   "archivo_origen": "ESTADO No. 208 DEL 18-11-2026.pdf",
+   "fecha": "2026-11-18T08:52:00-05:00"
+  },
+  {
+   "radicado": "99999400300120260021700",
+   "juzgado": "Juzgado 01 Civil Municipal",
+   "archivo_origen": "ESTADO No. 212 DEL 25 DE NOVIEMBRE DE 2026.pdf",
+   "fecha": "2026-11-25T08:23:00-05:00"
+  },
+  {
+   "radicado": "99999400300120260028400",
+   "juzgado": "Juzgado 01 Civil Municipal",
+   "archivo_origen": "ESTADO No. 212 DEL 25 DE NOVIEMBRE DE 2026.pdf",
+   "fecha": "2026-11-25T08:21:00-05:00"
+  },
+  {
+   "radicado": "99999311000220240026800",
+   "juzgado": "Juzgado 02 de Familia",
+   "archivo_origen": "ESTADO No. 096 DEL 19-11-2026.pdf",
+   "fecha": "2026-11-19T08:57:00-05:00"
+  },
+  {
+   "radicado": "99999311000220230047200",
+   "juzgado": "Juzgado 02 de Familia",
+   "archivo_origen": "ESTADO No. 096 DEL 19-11-2026.pdf",
+   "fecha": "2026-11-19T08:44:00-05:00"
+  },
+  {
+   "radicado": "99999311000220240008900",
+   "juzgado": "Juzgado 02 de Familia",
+   "archivo_origen": "ESTADO No. 098 DEL 24-11-2026.pdf",
+   "fecha": "2026-11-24T08:10:00-05:00"
+  }
+ ],
+ "estados_demo": [
+  {
+   "juzgado": "Juzgado 01 Civil Municipal",
+   "despacho": "JUZGADO 001 CIVIL MUNICIPAL",
+   "archivo": "ESTADO No. 208 DEL 18-11-2026.pdf",
+   "fecha": "2026-11-18",
+   "filas": [
+    {
+     "radicado": "99999400300120240031500",
+     "clase": "Restitución de inmueble arrendado",
+     "demandante": "Gabriela Urrego Zuluaga",
+     "demandado": "Martín Salcedo Aristizábal",
+     "actuacion": "Auto ordena oficiar"
+    },
+    {
+     "radicado": "99999400300120260030800",
+     "clase": "Restitución de inmueble arrendado",
+     "demandante": "Samuel Cifuentes Velásquez",
+     "demandado": "Martín Londoño Henao",
+     "actuacion": "Auto requiere a la parte demandante"
+    },
+    {
+     "radicado": "99999400300120230027100",
+     "clase": "Pertenencia",
+     "demandante": "Rafael Rincón Peñaloza",
+     "demandado": "Victoria Mejía Urrego",
+     "actuacion": "Auto inadmite demanda"
+    },
+    {
+     "radicado": "99999400300120260025300",
+     "clase": "Monitorio",
+     "demandante": "Nicolás Naranjo Salcedo",
+     "demandado": "Laura Urrego Castaño",
+     "actuacion": "Auto ordena emplazamiento"
+    },
+    {
+     "radicado": "99999400300120250039900",
+     "clase": "Restitución de inmueble arrendado",
+     "demandante": "Sebastián Ocampo Jaramillo",
+     "demandado": "Rafael Peñaloza Castaño",
+     "actuacion": "Sentencia"
+    },
+    {
+     "radicado": "99999400300120250024900",
+     "clase": "Pertenencia",
+     "demandante": "Antonia Ruiz Galeano",
+     "demandado": "Martín Mejía Aristizábal",
+     "actuacion": "Auto admite demanda"
+    },
+    {
+     "radicado": "99999400300120250017100",
+     "clase": "Monitorio",
+     "demandante": "Gabriela Aristizábal Naranjo",
+     "demandado": "Felipe Urrego Lozano",
+     "actuacion": "Auto fija fecha de audiencia"
+    },
+    {
+     "radicado": "99999400300120260021700",
+     "clase": "Verbal sumario",
+     "demandante": "Luisa Duarte Ruiz",
+     "demandado": "Camilo Aristizábal Rincón",
+     "actuacion": "Auto admite demanda"
+    },
+    {
+     "radicado": "99999400300120230010200",
+     "clase": "Monitorio",
+     "demandante": "Valentina Aristizábal Peñaloza",
+     "demandado": "Mariana Naranjo Londoño",
+     "actuacion": "Auto aprueba liquidación de costas"
+    }
+   ]
+  },
+  {
+   "juzgado": "Juzgado 01 Civil Municipal",
+   "despacho": "JUZGADO 001 CIVIL MUNICIPAL",
+   "archivo": "ESTADO No. 210 DEL 21-11-2026.pdf",
+   "fecha": "2026-11-21",
+   "filas": [
+    {
+     "radicado": "99999400300120240008100",
+     "clase": "Monitorio",
+     "demandante": "Sebastián Sarmiento Escobar",
+     "demandado": "Iván Urrego Salcedo",
+     "actuacion": "Auto admite demanda"
+    },
+    {
+     "radicado": "99999400300120250022600",
+     "clase": "Pertenencia",
+     "demandante": "Sara Benavides Quintero",
+     "demandado": "Camilo Escobar Mejía",
+     "actuacion": "Auto admite demanda"
+    },
+    {
+     "radicado": "99999400300120240010300",
+     "clase": "Verbal sumario",
+     "demandante": "David Duarte Galeano",
+     "demandado": "Elena Jaramillo Galeano",
+     "actuacion": "Auto corre traslado"
+    },
+    {
+     "radicado": "99999400300120250001800",
+     "clase": "Pertenencia",
+     "demandante": "Valentina Ruiz Guzmán",
+     "demandado": "Mariana Valderrama Velásquez",
+     "actuacion": "Auto inadmite demanda"
+    },
+    {
+     "radicado": "99999400300120240016900",
+     "clase": "Restitución de inmueble arrendado",
+     "demandante": "Manuela Quintero Duarte",
+     "demandado": "Samuel Figueroa Salcedo",
+     "actuacion": "Auto ordena oficiar"
+    },
+    {
+     "radicado": "99999400300120260046300",
+     "clase": "Restitución de inmueble arrendado",
+     "demandante": "Camilo Arango Velásquez",
+     "demandado": "Elena Ruiz Velásquez",
+     "actuacion": "Auto fija fecha de audiencia"
+    },
+    {
+     "radicado": "99999400300120250003700",
+     "clase": "Ejecutivo singular",
+     "demandante": "Manuela Velásquez Peñaloza",
+     "demandado": "Gabriela Arango Montoya",
+     "actuacion": "Auto requiere a la parte demandante"
+    },
+    {
+     "radicado": "99999400300120250030200",
+     "clase": "Restitución de inmueble arrendado",
+     "demandante": "Isabela Arango Salcedo",
+     "demandado": "Antonia Naranjo Montoya",
+     "actuacion": "Auto ordena oficiar"
+    },
+    {
+     "radicado": "99999400300120250001000",
+     "clase": "Verbal sumario",
+     "demandante": "Julián Pineda Galeano",
+     "demandado": "Laura Guzmán Duarte",
+     "actuacion": "Sentencia"
+    },
+    {
+     "radicado": "99999400300120240045800",
+     "clase": "Verbal sumario",
+     "demandante": "Joaquín Bermúdez Peñaloza",
+     "demandado": "Gonzalo Guzmán Velásquez",
+     "actuacion": "Auto requiere a la parte demandante"
+    }
+   ]
+  },
+  {
+   "juzgado": "Juzgado 01 Civil Municipal",
+   "despacho": "JUZGADO 001 CIVIL MUNICIPAL",
+   "archivo": "ESTADO No. 212 DEL 25 DE NOVIEMBRE DE 2026.pdf",
+   "fecha": "2026-11-25",
+   "filas": [
+    {
+     "radicado": "99999400300120260021700",
+     "clase": "Verbal sumario",
+     "demandante": "Luisa Duarte Ruiz",
+     "demandado": "Juliana Benavides Valderrama",
+     "actuacion": "Auto ordena oficiar"
+    },
+    {
+     "radicado": "99999400300120260027700",
+     "clase": "Pertenencia",
+     "demandante": "Nicolás Valderrama Cárdenas",
+     "demandado": "Elena Duarte Osorio",
+     "actuacion": "Auto ordena oficiar"
+    },
+    {
+     "radicado": "99999400300120260017400",
+     "clase": "Ejecutivo singular",
+     "demandante": "Simón Arango Sarmiento",
+     "demandado": "Gabriela Guzmán Osorio",
+     "actuacion": "Auto inadmite demanda"
+    },
+    {
+     "radicado": "99999400300120230027700",
+     "clase": "Ejecutivo singular",
+     "demandante": "Juliana Urrego Restrepo",
+     "demandado": "Lucía Castaño Valderrama",
+     "actuacion": "Auto requiere a la parte demandante"
+    },
+    {
+     "radicado": "99999400300120240033300",
+     "clase": "Verbal sumario",
+     "demandante": "Daniela Escobar Rincón",
+     "demandado": "Andrés Osorio Arango",
+     "actuacion": "Auto ordena oficiar"
+    },
+    {
+     "radicado": "99999400300120230011900",
+     "clase": "Responsabilidad civil extracontractual",
+     "demandante": "Manuela Henao Cárdenas",
+     "demandado": "Camilo Urrego Castaño",
+     "actuacion": "Auto requiere a la parte demandante"
+    },
+    {
+     "radicado": "99999400300120250024400",
+     "clase": "Responsabilidad civil extracontractual",
+     "demandante": "Isabela Ocampo Benavides",
+     "demandado": "Rafael Restrepo Ocampo",
+     "actuacion": "Sentencia"
+    },
+    {
+     "radicado": "99999400300120260028400",
+     "clase": "Restitución de inmueble arrendado",
+     "demandante": "Carolina Sarmiento Figueroa",
+     "demandado": "Camilo Londoño Castaño",
+     "actuacion": "Auto requiere a la parte demandante"
+    },
+    {
+     "radicado": "99999400300120230008200",
+     "clase": "Responsabilidad civil extracontractual",
+     "demandante": "Mateo Urrego Zuluaga",
+     "demandado": "Martín Jaramillo Mejía",
+     "actuacion": "Auto ordena emplazamiento"
+    },
+    {
+     "radicado": "99999400300120250011900",
+     "clase": "Ejecutivo singular",
+     "demandante": "Rafael Naranjo Galeano",
+     "demandado": "Samuel Castaño Trujillo",
+     "actuacion": "Auto decreta pruebas"
+    },
+    {
+     "radicado": "99999400300120230044700",
+     "clase": "Ejecutivo singular",
+     "demandante": "Antonia Quintero Pineda",
+     "demandado": "Camilo Henao Bermúdez",
+     "actuacion": "Auto inadmite demanda"
+    }
+   ]
+  },
+  {
+   "juzgado": "Juzgado 01 Civil Municipal",
+   "despacho": "JUZGADO 001 CIVIL MUNICIPAL",
+   "archivo": "ESTADO No. 215 DEL 1-12-2026.pdf",
+   "fecha": "2026-12-01",
+   "filas": [
+    {
+     "radicado": "99999400300120240024600",
+     "clase": "Pertenencia",
+     "demandante": "Gonzalo Pineda Figueroa",
+     "demandado": "Mateo Valderrama Peñaloza",
+     "actuacion": "Auto ordena oficiar"
+    },
+    {
+     "radicado": "99999400300120230040100",
+     "clase": "Verbal sumario",
+     "demandante": "Rafael Ocampo Figueroa",
+     "demandado": "Felipe Zuluaga Restrepo",
+     "actuacion": "Auto inadmite demanda"
+    },
+    {
+     "radicado": "99999400300120230011000",
+     "clase": "Ejecutivo singular",
+     "demandante": "David Castaño Quintero",
+     "demandado": "Mateo Figueroa Sarmiento",
+     "actuacion": "Sentencia"
+    },
+    {
+     "radicado": "99999400300120250023400",
+     "clase": "Restitución de inmueble arrendado",
+     "demandante": "Manuela Benavides Mejía",
+     "demandado": "Gabriela Restrepo Aristizábal",
+     "actuacion": "Auto corre traslado"
+    },
+    {
+     "radicado": "99999400300120230002700",
+     "clase": "Monitorio",
+     "demandante": "Luisa Londoño Naranjo",
+     "demandado": "Mariana Jaramillo Peñaloza",
+     "actuacion": "Auto aprueba liquidación de costas"
+    },
+    {
+     "radicado": "99999400300120250013700",
+     "clase": "Verbal sumario",
+     "demandante": "Tomás Restrepo Quintero",
+     "demandado": "Andrés Cárdenas Urrego",
+     "actuacion": "Auto requiere a la parte demandante"
+    },
+    {
+     "radicado": "99999400300120240025800",
+     "clase": "Monitorio",
+     "demandante": "Alejandra Pineda Naranjo",
+     "demandado": "Mariana Cárdenas Osorio",
+     "actuacion": "Auto fija fecha de audiencia"
+    },
+    {
+     "radicado": "99999400300120260036800",
+     "clase": "Responsabilidad civil extracontractual",
+     "demandante": "Paula Bermúdez Peñaloza",
+     "demandado": "Victoria Salcedo Figueroa",
+     "actuacion": "Auto corre traslado"
+    },
+    {
+     "radicado": "99999400300120230045300",
+     "clase": "Pertenencia",
+     "demandante": "Isabela Henao Trujillo",
+     "demandado": "Gabriela Valderrama Galeano",
+     "actuacion": "Auto corre traslado"
+    }
+   ]
+  },
+  {
+   "juzgado": "Juzgado 02 de Familia",
+   "despacho": "JUZGADO 002 DE FAMILIA DEL CIRCUITO",
+   "archivo": "ESTADO No. 096 DEL 19-11-2026.pdf",
+   "fecha": "2026-11-19",
+   "filas": [
+    {
+     "radicado": "99999311000220230047200",
+     "clase": "Sucesión intestada",
+     "demandante": "Daniela Londoño Sarmiento",
+     "demandado": "Tomás Peñaloza Urrego",
+     "actuacion": "Auto corre traslado"
+    },
+    {
+     "radicado": "99999311000220250020000",
+     "clase": "Custodia y cuidado personal",
+     "demandante": "Paula Figueroa Pineda",
+     "demandado": "Simón Bermúdez Quintero",
+     "actuacion": "Auto corre traslado"
+    },
+    {
+     "radicado": "99999311000220240045400",
+     "clase": "Unión marital de hecho",
+     "demandante": "Luisa Benavides Escobar",
+     "demandado": "Gonzalo Velásquez Bermúdez",
+     "actuacion": "Auto aprueba liquidación de costas"
+    },
+    {
+     "radicado": "99999311000220240017500",
+     "clase": "Alimentos",
+     "demandante": "Antonia Restrepo Londoño",
+     "demandado": "Gonzalo Bermúdez Jaramillo",
+     "actuacion": "Auto admite demanda"
+    },
+    {
+     "radicado": "99999311000220230004200",
+     "clase": "Custodia y cuidado personal",
+     "demandante": "Nicolás Mejía Londoño",
+     "demandado": "Julián Duarte Jaramillo",
+     "actuacion": "Auto decreta pruebas"
+    },
+    {
+     "radicado": "99999311000220240038500",
+     "clase": "Sucesión intestada",
+     "demandante": "Camilo Escobar Duarte",
+     "demandado": "Manuela Peñaloza Restrepo",
+     "actuacion": "Auto ordena oficiar"
+    },
+    {
+     "radicado": "99999311000220240026800",
+     "clase": "Divorcio de mutuo acuerdo",
+     "demandante": "Martín Montoya Duarte",
+     "demandado": "Simón Londoño Escobar",
+     "actuacion": "Auto corre traslado"
+    },
+    {
+     "radicado": "99999311000220250009900",
+     "clase": "Unión marital de hecho",
+     "demandante": "Esteban Restrepo Pineda",
+     "demandado": "Alejandra Zuluaga Mejía",
+     "actuacion": "Auto inadmite demanda"
+    },
+    {
+     "radicado": "99999311000220250021600",
+     "clase": "Aumento de cuota alimentaria",
+     "demandante": "Mariana Restrepo Pineda",
+     "demandado": "Mateo Galeano Montoya",
+     "actuacion": "Auto ordena oficiar"
+    },
+    {
+     "radicado": "99999311000220230039300",
+     "clase": "Liquidación de sociedad conyugal",
+     "demandante": "Natalia Guzmán Urrego",
+     "demandado": "Iván Montoya Cifuentes",
+     "actuacion": "Auto ordena oficiar"
+    },
+    {
+     "radicado": "99999311000220240040900",
+     "clase": "Divorcio de mutuo acuerdo",
+     "demandante": "David Galeano Castaño",
+     "demandado": "Gonzalo Figueroa Henao",
+     "actuacion": "Auto aprueba liquidación de costas"
+    }
+   ]
+  },
+  {
+   "juzgado": "Juzgado 02 de Familia",
+   "despacho": "JUZGADO 002 DE FAMILIA DEL CIRCUITO",
+   "archivo": "ESTADO No. 098 DEL 24-11-2026.pdf",
+   "fecha": "2026-11-24",
+   "filas": [
+    {
+     "radicado": "99999311000220260012900",
+     "clase": "Sucesión intestada",
+     "demandante": "Nicolás Zuluaga Salcedo",
+     "demandado": "Sebastián Benavides Restrepo",
+     "actuacion": "Auto corre traslado"
+    },
+    {
+     "radicado": "99999311000220260005400",
+     "clase": "Aumento de cuota alimentaria",
+     "demandante": "Julián Cárdenas Osorio",
+     "demandado": "Iván Valderrama Urrego",
+     "actuacion": "Auto decreta pruebas"
+    },
+    {
+     "radicado": "99999311000220240039800",
+     "clase": "Liquidación de sociedad conyugal",
+     "demandante": "Mateo Figueroa Bermúdez",
+     "demandado": "Samuel Pineda Quintero",
+     "actuacion": "Auto requiere a la parte demandante"
+    },
+    {
+     "radicado": "99999311000220230006700",
+     "clase": "Unión marital de hecho",
+     "demandante": "Nicolás Guzmán Ruiz",
+     "demandado": "Iván Trujillo Mejía",
+     "actuacion": "Auto requiere a la parte demandante"
+    },
+    {
+     "radicado": "99999311000220240016400",
+     "clase": "Divorcio de mutuo acuerdo",
+     "demandante": "Julián Rincón Cárdenas",
+     "demandado": "Natalia Restrepo Osorio",
+     "actuacion": "Auto aprueba liquidación de costas"
+    },
+    {
+     "radicado": "99999311000220230010500",
+     "clase": "Regulación de visitas",
+     "demandante": "Elena Cárdenas Cifuentes",
+     "demandado": "Gabriela Montoya Escobar",
+     "actuacion": "Auto inadmite demanda"
+    },
+    {
+     "radicado": "99999311000220250045800",
+     "clase": "Aumento de cuota alimentaria",
+     "demandante": "Sebastián Castaño Sarmiento",
+     "demandado": "Iván Benavides Rincón",
+     "actuacion": "Sentencia"
+    },
+    {
+     "radicado": "99999311000220240008900",
+     "clase": "Unión marital de hecho",
+     "demandante": "David Trujillo Montoya",
+     "demandado": "Lucía Trujillo Londoño",
+     "actuacion": "Auto requiere a la parte demandante"
+    },
+    {
+     "radicado": "99999311000220240004900",
+     "clase": "Alimentos",
+     "demandante": "Lucía Urrego Galeano",
+     "demandado": "Joaquín Ruiz Urrego",
+     "actuacion": "Auto inadmite demanda"
+    },
+    {
+     "radicado": "99999311000220230001300",
+     "clase": "Unión marital de hecho",
+     "demandante": "Nicolás Naranjo Ruiz",
+     "demandado": "Alejandra Ocampo Bermúdez",
+     "actuacion": "Auto corre traslado"
+    }
+   ]
+  },
+  {
+   "juzgado": "Juzgado 02 de Familia",
+   "despacho": "JUZGADO 002 DE FAMILIA DEL CIRCUITO",
+   "archivo": "ESTADO No. 100 DEL 27 DE NOVIEMBRE DE 2026.pdf",
+   "fecha": "2026-11-27",
+   "filas": [
+    {
+     "radicado": "99999311000220230004100",
+     "clase": "Liquidación de sociedad conyugal",
+     "demandante": "Mariana Lozano Bermúdez",
+     "demandado": "Sebastián Arango Guzmán",
+     "actuacion": "Auto ordena emplazamiento"
+    },
+    {
+     "radicado": "99999311000220240007500",
+     "clase": "Custodia y cuidado personal",
+     "demandante": "Samuel Urrego Aristizábal",
+     "demandado": "Tomás Henao Duarte",
+     "actuacion": "Auto requiere a la parte demandante"
+    },
+    {
+     "radicado": "99999311000220250037600",
+     "clase": "Unión marital de hecho",
+     "demandante": "Nicolás Zuluaga Mejía",
+     "demandado": "Nicolás Mejía Lozano",
+     "actuacion": "Auto corre traslado"
+    },
+    {
+     "radicado": "99999311000220240019900",
+     "clase": "Liquidación de sociedad conyugal",
+     "demandante": "Daniela Urrego Zuluaga",
+     "demandado": "Lucía Salcedo Aristizábal",
+     "actuacion": "Auto admite demanda"
+    },
+    {
+     "radicado": "99999311000220230040600",
+     "clase": "Custodia y cuidado personal",
+     "demandante": "Joaquín Urrego Quintero",
+     "demandado": "Paula Naranjo Lozano",
+     "actuacion": "Auto fija fecha de audiencia"
+    },
+    {
+     "radicado": "99999311000220240013600",
+     "clase": "Divorcio de mutuo acuerdo",
+     "demandante": "Paula Zuluaga Naranjo",
+     "demandado": "Carolina Osorio Castaño",
+     "actuacion": "Auto requiere a la parte demandante"
+    },
+    {
+     "radicado": "99999311000220240027700",
+     "clase": "Divorcio de mutuo acuerdo",
+     "demandante": "Martín Restrepo Henao",
+     "demandado": "Isabela Trujillo Salcedo",
+     "actuacion": "Auto corre traslado"
+    },
+    {
+     "radicado": "99999311000220260031800",
+     "clase": "Aumento de cuota alimentaria",
+     "demandante": "Gonzalo Henao Castaño",
+     "demandado": "Andrés Urrego Duarte",
+     "actuacion": "Auto ordena oficiar"
+    }
+   ]
+  },
+  {
+   "juzgado": "Juzgado 02 de Familia",
+   "despacho": "JUZGADO 002 DE FAMILIA DEL CIRCUITO",
+   "archivo": "ESTADO No. 101 DEL 1-12-2026.pdf",
+   "fecha": "2026-12-01",
+   "filas": [
+    {
+     "radicado": "99999311000220240045800",
+     "clase": "Custodia y cuidado personal",
+     "demandante": "Rafael Urrego Figueroa",
+     "demandado": "Isabela Montoya Ruiz",
+     "actuacion": "Auto aprueba liquidación de costas"
+    },
+    {
+     "radicado": "99999311000220230029800",
+     "clase": "Sucesión intestada",
+     "demandante": "Joaquín Galeano Cifuentes",
+     "demandado": "Alejandra Sarmiento Restrepo",
+     "actuacion": "Auto corre traslado"
+    },
+    {
+     "radicado": "99999311000220260027100",
+     "clase": "Regulación de visitas",
+     "demandante": "Mateo Pineda Duarte",
+     "demandado": "Natalia Sarmiento Mejía",
+     "actuacion": "Auto ordena oficiar"
+    },
+    {
+     "radicado": "99999311000220240008900",
+     "clase": "Unión marital de hecho",
+     "demandante": "David Trujillo Montoya",
+     "demandado": "Sebastián Valderrama Jaramillo",
+     "actuacion": "Auto inadmite demanda"
+    },
+    {
+     "radicado": "99999311000220260004100",
+     "clase": "Regulación de visitas",
+     "demandante": "Daniela Rincón Henao",
+     "demandado": "Alejandra Aristizábal Guzmán",
+     "actuacion": "Auto fija fecha de audiencia"
+    },
+    {
+     "radicado": "99999311000220260024900",
+     "clase": "Sucesión intestada",
+     "demandante": "Valentina Jaramillo Henao",
+     "demandado": "Antonia Urrego Trujillo",
+     "actuacion": "Auto admite demanda"
+    },
+    {
+     "radicado": "99999311000220240014500",
+     "clase": "Sucesión intestada",
+     "demandante": "Andrés Salcedo Ocampo",
+     "demandado": "Carolina Henao Mejía",
+     "actuacion": "Auto decreta pruebas"
+    },
+    {
+     "radicado": "99999311000220230025100",
+     "clase": "Unión marital de hecho",
+     "demandante": "Esteban Cárdenas Arango",
+     "demandado": "Juliana Castaño Velásquez",
+     "actuacion": "Auto decreta pruebas"
+    },
+    {
+     "radicado": "99999311000220230007300",
+     "clase": "Alimentos",
+     "demandante": "Valentina Bermúdez Cárdenas",
+     "demandado": "Emilio Peñaloza Cifuentes",
+     "actuacion": "Auto ordena emplazamiento"
+    },
+    {
+     "radicado": "99999311000220260040400",
+     "clase": "Aumento de cuota alimentaria",
+     "demandante": "Sebastián Velásquez Aristizábal",
+     "demandado": "Sebastián Figueroa Pineda",
+     "actuacion": "Auto ordena oficiar"
+    },
+    {
+     "radicado": "99999311000220230039900",
+     "clase": "Aumento de cuota alimentaria",
+     "demandante": "Esteban Pineda Aristizábal",
+     "demandado": "Manuela Aristizábal Mejía",
+     "actuacion": "Auto ordena oficiar"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+/* ================================================= */
+/* ESPACIADO PARA ICONOS EN TÍTULOS */
+/* ================================================= */
+
+/* Espaciado pequeño entre icono y texto en h2 */
+h2 .material-icons {
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Espaciado para otros títulos si es necesario */
+h3 .material-icons {
+    margin-right: 6px;
+    vertical-align: middle;
+}

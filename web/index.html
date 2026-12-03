@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor Judicial de Estados</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/_advanced-animations.css">
+    <link rel="icon" href="icono.ico" type="image/x-icon">
+</head>
+
+<body>
+    <!-- ============================================= -->
+    <!--      NUEVA PANTALLA DE BIENVENIDA (SPLASH)    -->
+    <!-- ============================================= -->
+    <div id="splash-screen" class="hidden">
+        <div class="splash-content">
+            <div class="logo">
+                <span class="material-icons">gavel</span>
+            </div>
+            <h2>Gestor Judicial</h2>
+            <p id="splash-message">Sincronizando datos...</p>
+            <div class="loading-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+    </div>
+    <header id="main-header" class="header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="material-icons">gavel</span>
+                <h1>Gestor Judicial</h1>
+                <div id="sync-status" title="Sincronizando datos en segundo plano..."></div>
+            </div>
+            <nav>
+                <ul>
+                    <ul class="nav">
+                        <li>
+                            <a href="#" class="nav-link" data-vista="listado-procesos" id="nav-link-procesos">
+                                <span class="material-icons">list_alt</span>
+                                <span class="nav-text-original">Listado de Procesos</span>
+                                <span class="nav-text-loading">Cargando datos...</span>
+                            </a>
+                        </li>
+                        <!-- Inicio / Principal -->
+                        <li>
+                            <a href="#" class="nav-link active" data-vista="principal">
+                                <span class="material-icons">home</span>
+                                Principal
+                            </a>
+                        </li>
+
+                        <!-- Secciones principales -->
+                        <li>
+                            <a href="#" class="nav-link" data-vista="tareas">
+                                <span class="material-icons">task_alt</span>
+                                Tareas
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-vista="historial">
+                                <span class="material-icons">history</span>
+                                Historial
+                            </a>
+                        </li>
+
+
+                        <!-- Acción rápida -->
+                        <!-- Opciones secundarias -->
+                        <li>
+                            <a href="#" class="nav-link" data-vista="ayuda">
+                                <span class="material-icons">help_outline</span>
+                                Ayuda
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-vista="configuracion">
+                                <span class="material-icons">settings</span>
+                                Configuración
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" id="btn-refresh" title="Recargar Datos">
+                                <span class="material-icons">refresh</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                </ul>
+            </nav>
+            <button id="hamburger-menu" class="hamburger-menu">
+                <span class="material-icons">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-container" class="container">
+        <!-- VISTA PRINCIPAL -->
+        <section id="vista-principal" class="vista">
+            <h2><span class="material-icons">compare_arrows</span> Comparador de Estados</h2>
+            <div class="columnas-layout">
+                <div class="card">
+                    <h3><span class="material-icons">search</span> Resultados de la Búsqueda</h3>
+                    <div id="area-resultados">
+                        <p>Seleccione un archivo de la derecha para comparar.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><span class="material-icons">filter_alt</span> Controles</h3>
+                    <div class="form-group principal-form-group">
+                        <label for="selector-juzgado">Seleccione un juzgado y una acción:</label>
+                        <div class="input-con-boton principal-input-boton">
+                            <select id="selector-juzgado">
+                                <option value="Juzgado 01 de Familia">Juzgado 01 de Familia</option>
+                                <option value="Juzgado 02 de Familia">Juzgado 02 de Familia</option>
+                            </select>
+                            <button id="btn-web-search" class="btn btn-primary" onclick="iniciarBusquedaWeb()"
+                                title="Iniciar búsqueda automática en la web del juzgado">
+                                <span class="material-icons">language</span>
+                            </button>
+                        </div>
+                    </div>
+                    <hr>
+                    <h4>Archivos PDF Disponibles</h4>
+                    <ul id="lista-pdf">
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA HISTORIAL -->
+        <section id="vista-historial" class="vista hidden">
+            <h2><span class="material-icons">history</span> Historial de Coincidencias</h2>
+
+            <!-- ESTADÍSTICAS -->
+            <div id="historial-stats"></div>
+
+            <!-- FILTROS Y BÚSQUEDA -->
+            <div class="historial-controles">
+                <div class="historial-filtros">
+                    <input type="text" id="historial-busqueda" placeholder="Buscar radicado, archivo o juzgado..."
+                        class="input-busqueda" oninput="buscarEnHistorial(this.value)">
+                    <div class="filtro-juzgados">
+                        <select id="filtro-juzgado" class="select-filtro" onchange="filtrarPorJuzgado(this.value)">
+                            <option value="todos">Todos los juzgados</option>
+                            <option value="001">Juzgado 001</option>
+                            <option value="002">Juzgado 002</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LISTA DE HISTORIAL -->
+            <div class="card historial-card">
+                <ul id="lista-historial" class="lista-historial-simple">
+                </ul>
+            </div>
+        </section>
+
+        <!-- VISTA DE CONFIGURACIÓN -->
+        <section id="vista-configuracion" class="vista hidden">
+            <h2><span class="material-icons">settings</span> Configuración de la Aplicación</h2>
+            <div class="card">
+                <div class="config-grid">
+                    <!-- Columna Izquierda -->
+                    <div class="config-col">
+                        <h3><span class="material-icons">folder_open</span> Rutas y Archivos</h3>
+                        <div class="form-group config-form-group">
+                            <label for="config-estados-folder">Carpeta de Estados (PDFs)</label>
+                            <div class="input-con-boton config-input-boton">
+                                <input type="text" id="config-estados-folder" readonly>
+                                <button id="btn-select-estados" class="btn btn-secondary">Seleccionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Columna Derecha -->
+                    <div class="config-col">
+                        <h3><span class="material-icons">dynamic_feed</span> Gestión de Datos</h3>
+                        <div class="form-group config-form-group">
+                            <label for="input-nueva-caja">Crear una nueva caja</label>
+                            <div class="input-con-boton config-input-boton">
+                                <input type="number" id="input-nueva-caja" placeholder="Ej: 10">
+                                <button id="btn-crear-caja" class="btn btn-secondary">Crear</button>
+                            </div>
+                        </div>
+                        <div class="form-group config-form-group">
+                            <label for="input-nuevo-estado">Crear un nuevo estado</label>
+                            <div class="input-con-boton config-input-boton config-triple">
+                                <input type="text" id="input-nuevo-estado" placeholder="Ej: Demanda admitida">
+                                <select id="select-nuevo-estado-color">
+                                    <option value="verde">Verde 🟢</option>
+                                    <option value="amarillo">Amarillo 🟡</option>
+                                    <option value="rojo">Rojo 🔴</option>
+                                    <option value="azul">Azul 🔵</option>
+                                    <option value="morado">Morado 🟣</option>
+                                    <option value="default">Gris ⚪️</option>
+                                </select>
+                                <button id="btn-crear-estado" class="btn btn-secondary">Crear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions"
+                    style="border-top: 1px solid var(--color-borde); margin-top: 20px; padding-top: 20px;">
+                    <button id="btn-save-config" class="btn btn-success"><span class="material-icons">save</span>Guardar
+                        Cambios</button>
+                </div>
+                <p id="save-feedback" class="feedback-message"></p>
+            </div>
+        </section>
+
+        <!-- VISTA AYUDA -->
+        <section id="vista-ayuda" class="vista hidden">
+            <h2><span class="material-icons">help_outline</span> Ayuda y Soporte</h2>
+            <div class="ayuda-grid">
+                <!-- Columna Izquierda -->
+                <div class="ayuda-col">
+                    <div class="card">
+                        <h3><span class="material-icons">info</span> Sobre el Programa</h3>
+                        <p>
+                            El <strong>Gestor Judicial</strong> es una herramienta diseñada para automatizar
+                            y agilizar la
+                            revisión de estados judiciales en formato PDF. Compara de forma masiva los
+                            números de
+                            radicado de los estados con tu listado de procesos,
+                            identificando rápidamente las
+                            coincidencias de interés.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3><span class="material-icons">dynamic_feed</span> ¿Cómo funciona?</h3>
+                        <ul class="lista-pasos-ayuda">
+                            <li>
+                                <span class="numero-paso">1</span>
+                                <div>
+                                    <h4>Configuración Inicial</h4>
+                                    <p>Vaya a <span class="material-icons">settings</span><strong>Configuración</strong>
+                                        y
+                                        seleccione la carpeta principal donde guarda los PDFs de los
+                                        estados.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="numero-paso">2</span>
+                                <div>
+                                    <h4>Comparación</h4>
+                                    <p>En la pestaña <span class="material-icons">home</span><strong>Principal</strong>,
+                                        seleccione un juzgado y haga clic en <strong>"Comparar"</strong>
+                                        junto al archivo PDF
+                                        que desea revisar.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="numero-paso">3</span>
+                                <div>
+                                    <h4>Resultados e Historial</h4>
+                                    <p>Los resultados aparecerán en la misma pantalla. Todas las
+                                        coincidencias se guardan
+                                        automáticamente en la pestaña <span
+                                            class="material-icons">history</span><strong>Historial</strong>.
+                                    </p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Columna Derecha -->
+                <div class="ayuda-col">
+                    <div class="card card-desarrollador text-center">
+                        <div class="dev-avatar">
+                            <span class="material-icons">account_circle</span>
+                        </div>
+                        <div class="dev-info-main">
+                            <h4>Yoner Isaza</h4>
+                            <p>Desarrollador de Software</p>
+                        </div>
+                        <hr class="dev-separator">
+                        <div class="dev-contact-details">
+                            <p><span class="material-icons">code</span> github.com/y0ner</p>
+                            <p><span class="material-icons">person</span> linkedin.com/in/yoner-isaza-3b6165400</p>
+                            <p><span class="material-icons">handshake</span> Instalación oficial: contáctame</p>
+                        </div>
+                    </div>
+                    <p class="version-info">Versión 1.0.0</p>
+                </div>
+            </div>
+        </section>
+        <!-- VISTA LISTADO DE PROCESOS -->
+        <section id="vista-listado-procesos" class="vista hidden">
+            <div class="card">
+                <h2><span class="material-icons">list_alt</span> Listado de Procesos</h2>
+                <!-- NUEVA NAVEGACIÓN POR PESTAÑAS -->
+                <div class="tabs-container">
+                    <button class="tab-link active" data-sheet="Procesos Institucionales">
+                        <span class="material-icons">gavel</span> Institucionales
+                    </button>
+                    <button class="tab-link" data-sheet="Procesos Particulares">
+                        <span class="material-icons">work</span> Particulares
+                    </button>
+                    <button class="tab-link" data-sheet="Poderes">
+                        <span class="material-icons">description</span> Poderes
+                    </button>
+                    <button class="tab-link" data-sheet="Archivados">
+                        <span class="material-icons">archive</span> Archivados
+                    </button>
+                    <button class="tab-link" data-sheet="Llamadas">
+                        <span class="material-icons">phone_in_talk</span> Llamadas
+                    </button>
+                </div>
+
+                <div class="controles-superiores">
+                    <div class="contenedor-busqueda">
+                        <span class="material-icons">search</span>
+                        <input type="text" id="input-busqueda" placeholder="Buscar en todos los campos...">
+                    </div>
+                    <!-- Botón de filtro (ahora un botón simple) -->
+                    <button id="filtro-caja-btn" class="btn btn-secondary" aria-haspopup="true" aria-expanded="false">
+                        <span class="material-icons">filter_list</span>
+                        <span id="filtro-caja-label">Filtrar por Caja</span>
+                    </button>
+                    <button id="btn-abrir-modal-agregar" class="btn btn-success">
+                        <span class="material-icons">add_circle_outline</span><span class="btn-text">Agregar
+                            Proceso</span>
+                    </button>
+                </div>
+                <div class="tabla-responsive-container">
+                    <div id="contenedor-tabla-procesos">
+                        <!-- La tabla se generará aquí con JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ======================================= -->
+        <!--      NUEVA VISTA DE TAREAS              -->
+        <!-- ======================================= -->
+        <section id="vista-tareas" class="vista hidden">
+            <!-- ¡NUEVO! Pestañas para la vista responsive de tareas -->
+            <div class="tabs-container-tareas hidden">
+                <button class="tab-link-tareas active" data-columna="pendientes">
+                    <span class="material-icons">checklist</span> Pendientes
+                </button>
+                <button class="tab-link-tareas" data-columna="completadas">
+                    <span class="material-icons">history_toggle_off</span> Completadas
+                </button>
+            </div>
+            <div class="columnas-layout-tareas">
+                <!-- Columna de Tareas Pendientes -->
+                <div id="columna-tareas-pendientes" class="columna-tareas">
+                    <div class="card">
+                        <h3><span class="material-icons">checklist</span> Tareas Pendientes</h3>
+                        <div class="form-group input-con-boton">
+                            <input type="text" id="input-nueva-tarea" placeholder="Escribe una nueva tarea...">
+                            <button id="btn-agregar-tarea" class="btn btn-secondary">Agregar</button>
+                        </div>
+                        <ul id="lista-tareas-pendientes" class="lista-tareas">
+                            <!-- Las tareas pendientes se generarán aquí -->
+                        </ul>
+                    </div>
+                </div>
+                <!-- Columna de Tareas Completadas -->
+                <div id="columna-tareas-completadas" class="columna-tareas hidden-responsive">
+                    <div class="card">
+                        <h3><span class="material-icons">history_toggle_off</span> Tareas Completadas</h3>
+                        <ul id="lista-tareas-completadas" class="lista-tareas">
+                            <!-- Las tareas completadas se generarán aquí -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- El modal de filtro se mueve aquí para evitar conflictos de posicionamiento -->
+    <div id="filtro-caja-modal" class="filtro-caja-modal hidden">
+        <ul id="filtro-caja-lista"></ul>
+    </div>
+
+    <!-- ============================================= -->
+    <!--      MODAL ÚNICO PARA AGREGAR Y EDITAR      -->
+    <!-- ============================================= -->
+    <div id="modal-container" class="hidden">
+        <div id="modal-box">
+            <button id="modal-close-btn" class="btn-icon modal-close-btn" title="Cerrar">
+                <span class="material-icons">close</span>
+            </button>
+            <h3 id="modal-title">Título del Modal</h3>
+            <div id="modal-content">
+                <!-- El contenido (formularios, etc.) se generará aquí -->
+            </div>
+            <div id="modal-actions" class="form-actions">
+                <!-- Los botones (Guardar, Cancelar, etc.) se generarán aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================= -->
+    <!--      NUEVO MODAL PARA ALERTAS/CONFIRMACIONES  -->
+    <!-- ============================================= -->
+    <div id="alert-modal-container" class="hidden">
+        <div id="alert-modal-box">
+            <h4 id="alert-modal-title">Título de Alerta</h4>
+            <p id="alert-modal-message">Este es el mensaje de la alerta.</p>
+            <div id="alert-modal-actions" class="form-actions">
+                <!-- Botones de alerta/confirmación se generan aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================= -->
+    <!--      LOADER PARA ACCIONES SECUNDARIAS         -->
+    <!-- ============================================= -->
+    <div id="loading-overlay" class="hidden">
+        <div class="loading-dots-spinner">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+
+
+
+    <!-- ============================================= -->
+    <!--      NUEVO BOTÓN DE SCROLL HACIA ARRIBA       -->
+    <!-- ============================================= -->
+    <button id="btn-scroll-top" class="btn-scroll-top hidden" title="Volver arriba">
+        <span class="material-icons">arrow_upward</span>
+    </button>
+
+    <!-- ============================================= -->
+    <!--      NUEVO TOOLTIP PERSONALIZADO              -->
+    <!-- ============================================= -->
+    <div id="custom-tooltip" class="custom-tooltip hidden"></div>
+
+    <!-- ============================================= -->
+    <!-- EEL JS BRIDGE (Python-JavaScript Communication) -->
+    <!-- ============================================= -->
+    <script type="text/javascript" src="/eel.js"></script>
+
+    <!-- ============================================= -->
+    <!-- UTILITIES (Validators, Formatters, Cache) -->
+    <!-- ============================================= -->
+    <script type="text/javascript" src="scripts/utils/validators.js"></script>
+    <script type="text/javascript" src="scripts/utils/formatters.js"></script>
+    <script type="text/javascript" src="scripts/utils/cache-manager.js"></script>
+
+    <!-- ============================================= -->
+    <!-- CORE SCRIPTS (State, Navigation, Animations) -->
+    <!-- ============================================= -->
+    <script type="text/javascript" src="scripts/animations.js"></script>
+    <script type="text/javascript" src="scripts/state.js"></script>
+    <script type="text/javascript" src="scripts/navigation.js"></script>
+
+    <!-- ============================================= -->
+    <!-- LEGACY API/UI (Used by view modules) -->
+    <!-- ============================================= -->
+    <script type="text/javascript" src="scripts/ui.js"></script>
+    <script type="text/javascript" src="scripts/api.js"></script>
+
+    <!-- ============================================= -->
+    <!-- NEW SERVICES (Refactored - override legacy) -->
+    <!-- ============================================= -->
+    <!-- API Services -->
+    <script type="text/javascript" src="scripts/services/procesos-api.js"></script>
+    <script type="text/javascript" src="scripts/services/tareas-api.js"></script>
+    <script type="text/javascript" src="scripts/services/llamadas-api.js"></script>
+    <script type="text/javascript" src="scripts/services/config-api.js"></script>
+    <script type="text/javascript" src="scripts/services/general-api.js"></script>
+    
+    <!-- UI Services (overrides legacy ui.js functions) -->
+    <script type="text/javascript" src="scripts/services/dom-service.js"></script>
+    <script type="text/javascript" src="scripts/services/loader-service.js"></script>
+    <script type="text/javascript" src="scripts/services/modal-service.js"></script>
+
+    <!-- ============================================= -->
+    <!-- VIEW MODULES (Main, Procesos, Tareas, etc) -->
+    <!-- ============================================= -->
+    <script type="text/javascript" src="scripts/view-main.js"></script>
+    <script type="text/javascript" src="scripts/view-procesos.js"></script>
+    <script type="text/javascript" src="scripts/view-tareas.js"></script>
+    <script type="text/javascript" src="scripts/view-historial.js"></script>
+    <script type="text/javascript" src="scripts/view-config.js"></script>
+
+    <!-- ============================================= -->
+    <!-- MAIN APPLICATION ENTRY POINT -->
+    <!-- ============================================= -->
+    <script type="text/javascript" src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+/* --- VARIABLES DE DISEÑO --- */
+:root {
+    /* --- PALETA DE COLORES MINIMALISTA Y PROFESIONAL --- */
+    --color-primario: #2563eb;
+    --color-primario-hover: #1d4ed8;
+    --color-secundario: #111827;
+    /* Gris pizarra muy oscuro para cabeceras */
+    --color-terciario: #374151;
+    /* Gris medio para hovers y elementos secundarios */
+    --color-exito: #16a34a;
+    --color-peligro: #dc2626;
+    --color-advertencia: #f59e0b;
+    --color-especial: #9333ea;
+
+    /* Colores Pastel para Etiquetas (más sutiles) */
+    --color-exito-pastel: #dcfce7;
+    --color-exito-texto: #166534;
+    --color-peligro-pastel: #fee2e2;
+    --color-peligro-texto: #991b1b;
+    --color-advertencia-pastel: #fef3c7;
+    --color-advertencia-texto: #92400e;
+    --color-primario-pastel: #dbeafe;
+    --color-primario-texto: #1e40af;
+    --color-especial-pastel: #f3e8ff;
+    --color-especial-texto: #7e22ce;
+
+    /* Colores de UI y Texto */
+    --color-fondo: #f8fafc;
+    /* Gris casi blanco, muy limpio */
+    --color-card: #ffffff;
+    --color-texto-principal: #1f2937;
+    /* Gris pizarra oscuro para texto principal */
+    --color-texto-secundario: #6b7280;
+    --color-borde: #e5e7eb; /* Borde sutil */
+
+    /* Estilos de UI */
+    --fuente-principal: 'Poppins', sans-serif;
+    --sombra-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --sombra-card-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --borde-radius: 8px;
+}

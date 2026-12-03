@@ -1,0 +1,58 @@
+/* --- ESTILOS GENERALES Y BASE --- */
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--color-fondo);
+    color: var(--color-texto-principal);
+    margin: 0;
+    line-height: 1.5;
+    font-size: 16px;
+    /* Ligeramente más grande para legibilidad */
+}
+
+.container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Estilo para los títulos principales de cada vista */
+main>.vista>h2 {
+    font-size: 1.8em;
+    color: var(--color-secundario);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+main>.vista>h2:hover {
+    transform: translateY(-2px);
+}
+
+main>.vista>h2 .material-icons {
+    margin-right: 15px;
+    font-size: 1.3em;
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- ESTILOS PARA SCROLLBAR PERSONALIZADO --- */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-fondo);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #c1c1c1;
+    border-radius: 10px;
+    border: 2px solid var(--color-fondo);
+}

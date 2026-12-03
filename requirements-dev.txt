@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest==9.2.0
+# Genera los PDF de estados de demostración (tools/generar_estados_demo.py).
+fpdf2==2.9.0
+# Empaqueta el .exe (ver README, sección Self-hosting).
+pyinstaller==6.22.3

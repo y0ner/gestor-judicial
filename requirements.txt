@@ -1,0 +1,7 @@
+# Dependencias de la app (versiones fijas; actualízalas a propósito, no por accidente).
+Eel==0.18.2
+pypdf==7.2.0
+selenium==4.54.0
+python-dotenv==1.2.4
+# Solo para el modo Supabase (instalaciones oficiales o montadas por cuenta propia).
+supabase==2.34.1

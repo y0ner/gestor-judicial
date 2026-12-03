@@ -1,0 +1,65 @@
+@import url("styles/_variables.css");
+@import url("styles/_animations.css");
+@import url("styles/_advanced-animations.css");
+@import url("styles/_base.css");
+@import url("styles/_header.css");
+@import url("styles/_components.css");
+@import url("styles/_modal.css");
+@import url("styles/_table.css");
+@import url("styles/_views.css");
+@import url("styles/_responsive.css");
+
+/* --- NUEVO: Estilos para inputs de URL en configuración --- */
+.form-group-url {
+    position: relative;
+}
+
+.form-group-url::before {
+    content: 'link';
+    font-family: 'Material Icons';
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-texto-secundario);
+    font-size: 20px;
+}
+
+/* --- ¡NUEVO! ESTILOS PARA IMPRESIÓN --- */
+@media print {
+
+    /* Ocultar todo por defecto durante la impresión */
+    body * {
+        visibility: hidden;
+    }
+
+    /* Mostrar únicamente el contenedor de la tabla y su contenido */
+    .tabla-responsive-container,
+    .tabla-responsive-container * {
+        visibility: visible;
+    }
+
+    /* Posicionar la tabla en la esquina superior izquierda de la página de impresión */
+    .tabla-responsive-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Anular estilos de tarjeta/responsive para la tabla */
+    .tabla-procesos,
+    .tabla-procesos tbody,
+    .tabla-procesos tr,
+    .tabla-procesos td {
+        display: revert;
+        width: auto !important;
+        border: 1px solid #ccc;
+        padding: 6px;
+        font-size: 9pt;
+        white-space: normal;
+        word-wrap: break-word;
+    }
+}

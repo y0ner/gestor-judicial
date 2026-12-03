@@ -1,0 +1,856 @@
+/* ================================================= */
+/* --- ANIMACIONES Y EFECTOS DE UI --- */
+/* ================================================= */
+
+/* ===== ANIMACIONES DE ENTRADA ===== */
+
+/* --- ANIMACIÓN DE ENTRADA PARA TARJETAS DE VISTA --- */
+@keyframes card-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.vista-activa .card {
+    animation: card-fade-in 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.vista-activa .card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.vista-activa .card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+/* --- ANIMACIÓN DE ENTRADA ESCALABLE --- */
+@keyframes scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* --- ANIMACIÓN DE ENTRADA ROTATIVA --- */
+@keyframes rotate-in {
+    from {
+        opacity: 0;
+        transform: rotate(-10deg) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+    }
+}
+
+/* --- ANIMACIÓN SLIDE EN DESDE LA IZQUIERDA --- */
+@keyframes slide-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* --- ANIMACIÓN SLIDE EN DESDE LA DERECHA --- */
+@keyframes slide-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* --- ANIMACIÓN DE CONTENIDO --- */
+@keyframes content-fade-in-animation {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.content-fade-in {
+    animation: content-fade-in-animation 0.4s ease-in-out;
+}
+
+/* --- ANIMACIÓN PARA FILAS (USADO EN LISTA DE PDFs) --- */
+@keyframes row-fade-in-animation {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.row-fade-in {
+    opacity: 0;
+    animation: row-fade-in-animation 0.4s ease-out forwards;
+}
+
+/* ===== ANIMACIONES DE HOVER ===== */
+
+/* --- ANIMACIÓN DE ELEVACIÓN EN HOVER --- */
+@keyframes lift-up {
+    to {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+}
+
+button:not(.hidden),
+.card {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                box-shadow 0.3s ease,
+                background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+button:hover:not(:disabled),
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* --- ANIMACIÓN DE PULSACIÓN --- */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+button:active:not(:disabled) {
+    animation: pulse 0.3s ease-in-out;
+}
+
+/* --- ANIMACIÓN DE GIRO --- */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+/* ===== ANIMACIONES DE NAVEGACIÓN ===== */
+
+/* --- ANIMACIÓN DE ENTRADA DE VISTA --- */
+@keyframes view-enter {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.vista:not(.hidden) {
+    animation: view-enter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* --- ANIMACIÓN DE SALIDA DE VISTA --- */
+@keyframes view-exit {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+}
+
+/* ===== ANIMACIONES DEL LOADER ===== */
+
+/* --- ESTILOS PARA LA ANIMACIÓN DE CARGA (LOADER) --- */
+#loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.85);
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    pointer-events: auto;
+    backdrop-filter: blur(2px);
+    will-change: opacity, pointer-events;
+    visibility: visible;
+}
+
+#loading-overlay.hidden {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+    display: none !important;
+}
+
+/* --- Animación de puntos rebotantes para el loader --- */
+.loading-dots-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loading-dots-spinner .dot {
+    width: 15px;
+    height: 15px;
+    background-color: var(--color-primario);
+    border-radius: 50%;
+    margin: 0 6px;
+    animation: bounce-spinner 1.4s infinite ease-in-out both;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.loading-dots-spinner .dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.loading-dots-spinner .dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounce-spinner {
+    0%,
+    80%,
+    100% {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1.0);
+        opacity: 1;
+    }
+}
+
+/* --- ANIMACIÓN DE CARGA CIRCULAR --- */
+@keyframes spin-circular {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-circular {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(52, 152, 219, 0.1);
+    border-top-color: var(--color-primario);
+    border-radius: 50%;
+    animation: spin-circular 1s linear infinite;
+}
+
+/* ===== ANIMACIONES DE BOTONES ===== */
+
+/* --- EFECTO RIPPLE EN BOTONES --- */
+@keyframes ripple {
+    from {
+        transform: scale(0);
+        opacity: 1;
+    }
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+button:active::after {
+    animation: ripple 0.6s ease-out;
+}
+
+/* --- ANIMACIÓN DE ICONO GIRATORIO --- */
+.material-icons.rotating {
+    animation: spin 1s linear infinite;
+}
+
+/* --- ANIMACIÓN DE ICONO HOVER UNIVERSAL --- */
+.material-icons {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+button .material-icons:hover,
+a .material-icons:hover,
+.nav-link .material-icons:hover,
+.tab-link .material-icons:hover,
+.card .material-icons:hover {
+    transform: scale(1.15) translateY(-2px);
+}
+
+/* --- BOTONES CON EFECTO BRILLO --- */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+button.loading {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* ===== ANIMACIONES DE TABLAS Y LISTAS ===== */
+
+/* --- ANIMACIÓN DE ENTRADA DE FILAS --- */
+@keyframes table-row-enter {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+tbody tr {
+    animation: table-row-enter 0.4s ease-out;
+}
+
+tbody tr:nth-child(1) { animation-delay: 0.05s; }
+tbody tr:nth-child(2) { animation-delay: 0.1s; }
+tbody tr:nth-child(3) { animation-delay: 0.15s; }
+tbody tr:nth-child(4) { animation-delay: 0.2s; }
+tbody tr:nth-child(5) { animation-delay: 0.25s; }
+
+/* --- EFECTO HOVER EN FILAS --- */
+tbody tr:hover {
+    background-color: rgba(52, 152, 219, 0.05);
+    transform: scale(1.01);
+    box-shadow: inset 0 0 10px rgba(52, 152, 219, 0.1);
+    transition: all 0.2s ease;
+}
+
+/* ===== ANIMACIONES DE MODALES ===== */
+
+/* --- ENTRADA DE MODAL --- */
+@keyframes modal-enter {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+#modal-box,
+#alert-modal-box {
+    animation: modal-enter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* --- OVERLAY DE MODAL --- */
+@keyframes overlay-fade-in {
+    from {
+        background-color: rgba(0, 0, 0, 0);
+    }
+    to {
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+}
+
+#modal-container:not(.hidden),
+#alert-modal-container:not(.hidden) {
+    animation: overlay-fade-in 0.3s ease forwards;
+}
+
+/* ===== ANIMACIONES DE NOTIFICACIONES ===== */
+
+/* --- ENTRADA Y SALIDA DE NOTIFICACIONES --- */
+@keyframes notification-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes notification-exit {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+.notification {
+    animation: notification-enter 0.3s ease forwards;
+}
+
+/* ===== ANIMACIONES DE HEADERS Y NAVIGATION ===== */
+
+/* --- ENTRADA DEL HEADER --- */
+@keyframes header-slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+header {
+    animation: header-slide-down 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* --- EFECTO HOVER EN LINKS DE NAVEGACIÓN --- */
+@keyframes nav-underline {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-secundario);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    animation: nav-underline 0.3s ease forwards;
+}
+
+/* ===== ANIMACIONES DE FORMULARIOS ===== */
+
+/* --- ENFOQUE EN INPUTS --- */
+@keyframes input-focus {
+    from {
+        border-color: var(--color-borde);
+        box-shadow: none;
+    }
+    to {
+        border-color: var(--color-primario);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    animation: input-focus 0.3s ease forwards;
+}
+
+/* --- ANIMACIÓN DE VALIDACIÓN --- */
+@keyframes success-check {
+    0% {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+.input-valid::after {
+    content: '✓';
+    color: var(--color-exito);
+    animation: success-check 0.4s ease forwards;
+}
+
+/* ===== ANIMACIONES DE BADGES Y ETIQUETAS ===== */
+
+/* --- PULSE DE BADGE --- */
+@keyframes badge-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.badge {
+    animation: badge-pulse 2s ease-in-out infinite;
+}
+
+/* --- ANIMACIÓN DE COLOR ALTERNADO --- */
+@keyframes color-shift {
+    0%, 100% {
+        color: var(--color-primario);
+    }
+    50% {
+        color: var(--color-secundario);
+    }
+}
+
+.badge.warning {
+    animation: color-shift 1.5s ease-in-out infinite;
+}
+
+/* ===== ANIMACIONES DE SCROLL ===== */
+
+/* --- ESTILOS PARA BOTÓN DE VOLVER ARRIBA --- */
+.btn-scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: var(--color-secundario);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s, background-color 0.2s;
+}
+
+.btn-scroll-top:not(.hidden) {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    animation: bounce-up 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.btn-scroll-top:hover {
+    background-color: #2980b9;
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes bounce-up {
+    from {
+        transform: translateY(20px);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* ===== ANIMACIONES DE TOOLTIP ===== */
+
+/* --- ESTILOS PARA TOOLTIP PERSONALIZADO --- */
+.custom-tooltip {
+    position: fixed;
+    background-color: var(--color-secundario);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    max-width: 350px;
+    word-wrap: break-word;
+    z-index: 9999;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    will-change: transform, opacity;
+}
+
+.custom-tooltip:not(.hidden) {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/* ===== ANIMACIONES ESPECIALES ===== */
+
+/* --- EFECTO GLOW --- */
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+        box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 10px rgba(52, 152, 219, 0.8);
+        box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+    }
+}
+
+.glow {
+    animation: glow 2s ease-in-out infinite;
+}
+
+/* --- EFECTO FLOATING --- */
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.floating {
+    animation: floating 3s ease-in-out infinite;
+}
+
+/* --- EFECTO SHAKE --- */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* --- EFECTO FADE Y SLIDE --- */
+@keyframes fade-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-slide-up {
+    animation: fade-slide-up 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* --- ANIMACIÓN DE SALIDA FADE Y SLIDE (para eliminación de elementos) --- */
+@keyframes fade-slide-out {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+}
+
+/* ===== ANIMACIONES UNICAS PARA ICONOS ===== */
+
+/* Animación para iconos de gavel (Home/Principal) - Golpe de martillo */
+@keyframes icon-hammer-swing {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-15deg) scale(1.1); }
+    50% { transform: rotate(0deg) scale(1); }
+    75% { transform: rotate(15deg) scale(1.1); }
+}
+
+/* Animación para iconos de lista (Procesos) - Deslizamiento */
+@keyframes icon-slide-list {
+    0%, 100% { transform: translateX(0) scale(1); }
+    25% { transform: translateX(-8px) scale(1.05); }
+    50% { transform: translateX(0) scale(1.1); }
+    75% { transform: translateX(8px) scale(1.05); }
+}
+
+/* Animación para iconos de tareas - Rebote circular */
+@keyframes icon-task-bounce {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.15) rotate(90deg); }
+    50% { transform: scale(1.2) rotate(180deg); }
+    75% { transform: scale(1.15) rotate(270deg); }
+}
+
+/* Animación para iconos de historial - Giro reverso */
+@keyframes icon-history-spin {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Animación para iconos de ayuda - Parpadeo inteligente */
+@keyframes icon-help-pulse {
+    0%, 100% { transform: scale(1) opacity(1); }
+    25% { transform: scale(1.15) opacity(0.8); }
+    50% { transform: scale(1.2) opacity(1); }
+    75% { transform: scale(1.15) opacity(0.8); }
+}
+
+/* Animación para iconos de configuración - Rotación suave */
+@keyframes icon-settings-rotate {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.15); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Animación para icono de refresh - Giro rápido */
+@keyframes icon-refresh-spin {
+    from { transform: rotate(0deg) scale(1); }
+    to { transform: rotate(360deg) scale(1.1); }
+}
+
+/* Aplicar animaciones a los iconos del nav - SOLO EN HOVER */
+.nav-link[data-vista="principal"]:hover .material-icons {
+    animation: icon-hammer-swing 0.8s ease-in-out;
+}
+
+.nav-link[data-vista="listado-procesos"]:hover .material-icons {
+    animation: icon-slide-list 0.8s ease-in-out;
+}
+
+.nav-link[data-vista="tareas"]:hover .material-icons {
+    animation: icon-task-bounce 0.8s ease-in-out;
+}
+
+.nav-link[data-vista="historial"]:hover .material-icons {
+    animation: icon-history-spin 0.9s ease-in-out;
+}
+
+.nav-link[data-vista="ayuda"]:hover .material-icons {
+    animation: icon-help-pulse 0.8s ease-in-out;
+}
+
+.nav-link[data-vista="configuracion"]:hover .material-icons {
+    animation: icon-settings-rotate 1s ease-in-out;
+}
+
+#btn-refresh:hover .material-icons {
+    animation: icon-refresh-spin 0.7s ease-in-out;
+}
+
+/* ===== ANIMACIONES PARA BOTONES DE VISTAS ===== */
+
+/* Animación para botón Agregar - Salto elástico */
+@keyframes btn-add-bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2) translateY(-5px); }
+}
+
+#btn-abrir-modal-agregar:hover .material-icons,
+#btn-agregar-tarea:hover .material-icons {
+    animation: btn-add-bounce 0.5s ease-in-out;
+}
+
+/* Animación para botón Filtro - Bamboleo */
+@keyframes btn-filter-wobble {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-3deg); }
+    75% { transform: rotate(3deg); }
+}
+
+#filtro-caja-btn:hover .material-icons {
+    animation: btn-filter-wobble 0.6s ease-in-out;
+}
+
+/* Animación para pestañas (Institucionales, Particulares, etc.) - Destello */
+@keyframes tab-flash {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1) skewY(2deg); }
+}
+
+.tab-link:hover .material-icons {
+    animation: tab-flash 0.5s ease-in-out;
+}
+
+/* Animación para botones de búsqueda - Pulso de búsqueda */
+@keyframes btn-search-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+#btn-web-search:hover .material-icons,
+.contenedor-busqueda:hover .material-icons {
+    animation: btn-search-pulse 0.5s ease-in-out;
+}
+
+/* Animación para botones de guardar - Latido de corazón */
+@keyframes btn-save-heart {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(1.1); }
+    75% { transform: scale(1.15); }
+}
+
+#btn-save-config:hover .material-icons {
+    animation: btn-save-heart 0.6s ease-in-out;
+}
+
+/* Animación para botones de crear (estado, caja) - Destello brillante */
+@keyframes btn-create-sparkle {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(90deg) scale(1.15); }
+    50% { transform: rotate(180deg) scale(1.1); }
+    75% { transform: rotate(270deg) scale(1.15); }
+}
+
+#btn-crear-caja:hover .material-icons,
+#btn-crear-estado:hover .material-icons {
+    animation: btn-create-sparkle 0.6s ease-in-out;
+}

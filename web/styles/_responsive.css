@@ -1,0 +1,433 @@
+/* ================================================= */
+/* --- ESTILOS RESPONSIVE GLOBALES --- */
+/* ================================================= */
+
+.hamburger-menu {
+    display: none;
+    /* Oculto en pantallas grandes */
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1200;
+    /* Asegura que esté por encima del menú desplegable */
+    transition: background-color 0.3s;
+    border-radius: 50%;
+}
+
+.hamburger-menu:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.hamburger-menu .material-icons {
+    font-size: 2.2em;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hamburger-menu.open .material-icons {
+    transform: rotate(180deg);
+}
+
+/* --- ESTILOS PARA PESTAÑAS (TABS) --- */
+.tabs-container {
+    display: flex;
+    flex-wrap: wrap;
+    /* Para que se ajuste en pantallas pequeñas */
+    border-bottom: 2px solid var(--color-borde);
+    margin-bottom: 20px;
+}
+
+.tab-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--color-texto-secundario);
+    position: relative;
+    transition: color 0.3s;
+}
+
+.tab-link:hover {
+    color: var(--color-primario);
+}
+
+.tab-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-primario);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.tab-link.active {
+    color: var(--color-primario);
+}
+
+.tab-link.active::after {
+    transform: scaleX(1);
+}
+
+.tab-link .material-icons {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.tab-link:hover .material-icons {
+    transform: scale(1.15) translateY(-2px);
+}
+
+/* --- PESTAÑAS DE TAREAS (RESPONSIVE) --- */
+.tabs-container-tareas {
+    display: none;
+    /* Oculto por defecto en escritorio */
+    border-bottom: 2px solid var(--color-borde);
+    margin-bottom: 20px;
+}
+
+.tab-link-tareas {
+    flex: 1;
+    /* Ocupan el mismo espacio */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 15px;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--color-texto-secundario);
+    position: relative;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+.tab-link-tareas:hover {
+    background-color: var(--color-fondo);
+}
+
+.tab-link-tareas.active {
+    color: var(--color-primario);
+}
+
+.tab-link-tareas.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    /* Se posiciona sobre el borde del contenedor */
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-primario);
+}
+
+/* --- MINI-MODAL DE FILTRO --- */
+.filtro-caja-modal {
+    position: fixed;
+    background-color: var(--color-card);
+    border-radius: var(--borde-radius);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+    border: 1px solid var(--color-borde);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#filtro-caja-lista {
+    list-style: none;
+    padding: 5px 0;
+    margin: 0;
+}
+
+#filtro-caja-lista li {
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-weight: 500;
+}
+
+#filtro-caja-lista li:hover {
+    background-color: var(--color-fondo);
+}
+
+#filtro-caja-lista li.active {
+    background-color: var(--color-primario-pastel);
+    color: var(--color-primario);
+    font-weight: bold;
+}
+
+/* --- MODAL DE ALERTAS --- */
+#alert-modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(34, 47, 62, 0.5);
+    backdrop-filter: blur(1px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out, backdrop-filter 0.2s ease-in-out;
+}
+
+#alert-modal-container:not(.hidden) {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#alert-modal-box {
+    background-color: var(--color-card);
+    padding: 25px;
+    border-radius: var(--borde-radius);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-family: var(--fuente-principal);
+}
+
+#alert-modal-container:not(.hidden) #alert-modal-box {
+    transform: scale(1);
+}
+
+#alert-modal-title {
+    margin: 0 0 10px 0;
+    font-size: 1.4em;
+    color: var(--color-secundario);
+}
+
+#alert-modal-message {
+    margin: 0 0 25px 0;
+    font-size: 1.1em;
+    color: var(--color-texto-secundario);
+    line-height: 1.6;
+}
+
+#alert-modal-actions {
+    justify-content: center;
+    border-top: none;
+    padding-top: 0;
+    display: flex;
+    gap: 10px;
+}
+
+#alert-modal-actions .btn {
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+#alert-modal-actions .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+#alert-modal-actions .btn:hover::before {
+    left: 100%;
+}
+
+/* ================================================= */
+/* --- MEDIA QUERIES --- */
+/* ================================================= */
+
+/* Media query para tabletas y pantallas más pequeñas (punto de quiebre principal) */
+@media (max-width: 1024px) {
+    .header-container {
+        position: relative;
+    }
+
+    .header-container nav {
+        position: fixed;
+        top: 60px;
+        /* Justo debajo del header */
+        left: 0;
+        width: 100%;
+        background-color: var(--color-secundario);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        z-index: 1100;
+        /* Por encima de todo excepto del hamburger */
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-out, opacity 0.3s ease-in;
+    }
+
+    .header-container nav.nav-open {
+        max-height: 400px;
+        /* Altura suficiente para mostrar todos los ítems */
+        opacity: 1;
+    }
+
+    .header-container nav ul {
+        flex-direction: column;
+        padding: 0;
+    }
+
+    .header-container nav li {
+        margin-left: 0;
+        width: 100%;
+        border-bottom: 1px solid var(--color-terciario);
+    }
+
+    .header-container nav li:last-child {
+        border-bottom: none;
+    }
+
+    .header-container nav .nav-link {
+        border-radius: 0;
+        justify-content: flex-start;
+        padding: 15px 20px;
+    }
+
+    .hamburger-menu {
+        display: block;
+        /* Muestra el botón de hamburguesa */
+    }
+
+    /* Ajuste de layouts de columnas */
+    .columnas-layout,
+    .columnas-layout-tareas {
+        grid-template-columns: 1fr;
+        /* Apila las columnas */
+    }
+
+    /* Lógica de pestañas para TAREAS en responsive */
+    .tabs-container-tareas {
+        display: flex;
+        /* Mostrar pestañas en responsive */
+    }
+
+    .columna-tareas h3 {
+        display: none;
+        /* Ocultar títulos de las tarjetas, ya están en las pestañas */
+    }
+
+    .columna-tareas.hidden-responsive {
+        display: none;
+        /* Ocultar la columna inactiva */
+    }
+
+    /* Ajuste del modal */
+    #modal-box {
+        width: 95%;
+        max-width: 90%;
+    }
+
+    .modal-form {
+        grid-template-columns: 1fr;
+        /* Apila los campos del formulario */
+    }
+
+    main>.vista>h2 {
+        font-size: 1.6em;
+        margin-bottom: 15px;
+    }
+}
+
+/* Media query para transformar la tabla en tarjetas */
+@media (max-width: 768px) {
+    .controles-superiores {
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+
+    .contenedor-busqueda {
+        flex-grow: 1;
+        min-width: 0;
+    }
+
+    .controles-superiores .btn {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+    }
+
+    #filtro-caja-label,
+    .btn-text {
+        display: none;
+    }
+}
+
+/* Media query para teléfonos móviles */
+@media (max-width: 600px) {
+    .logo h1 {
+        display: none;
+        /* Oculta el título en pantallas muy pequeñas */
+    }
+
+    #modal-actions .btn {
+        padding: 6px 10px;
+        font-size: 13px;
+        gap: 5px;
+    }
+
+    .historial-item-simple {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .historial-item-contenido {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        width: 100%;
+    }
+
+    .historial-item-contenido p,
+    .historial-item-contenido small {
+        word-break: break-word;
+        white-space: normal;
+        width: 100%;
+    }
+
+    .historial-item-fecha {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .historial-item-fecha .btn {
+        width: 100%;
+        padding: 8px 10px;
+    }
+
+    .tab-link {
+        font-size: 1em;
+        padding: 10px 12px;
+    }
+
+    .tab-link .material-icons {
+        margin-right: 4px;
+    }
+}
