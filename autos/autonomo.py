@@ -1,28 +1,83 @@
-import time
-import undetected_chromedriver as uc
-import sys
+"""Automatización del portal de publicaciones procesales con Selenium estándar."""
+
+import shutil
 import subprocess
-import re
-from selenium.webdriver.common.by import By
+import sys
+import time
+
+from selenium import webdriver
 from selenium.common.exceptions import TimeoutException
-from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+
+URL_PORTAL = "https://publicacionesprocesales.ramajudicial.gov.co/"
+MENSAJE_CONFIGURAR_UBICACION = "Configura departamento y municipio en config.json"
 
 
-def get_chrome_version():
-    """Detecta la versión mayor de Chrome instalada en Windows."""
-    try:
-        result = subprocess.run(
-            ['reg', 'query', r'HKEY_CURRENT_USER\Software\Google\Chrome\BLBeacon', '/v', 'version'],
-            capture_output=True, text=True, creationflags=subprocess.CREATE_NO_WINDOW
-        )
-        if result.returncode == 0:
-            match = re.search(r'(\d+)\.', result.stdout)
-            if match:
-                return int(match.group(1))
-    except Exception as e:
-        print(f"No se pudo detectar versión de Chrome: {e}")
-    return None
+def construir_literal_xpath(texto):
+    """Devuelve un literal XPath seguro escapando comillas simples con concat()."""
+    texto = str(texto)
+    if "'" not in texto:
+        return f"'{texto}'"
+
+    partes = texto.split("'")
+    argumentos = []
+    for indice, parte in enumerate(partes):
+        if parte:
+            argumentos.append(f"'{parte}'")
+        if indice < len(partes) - 1:
+            argumentos.append('"\'"')
+    if len(argumentos) == 1:
+        argumentos.append("''")
+    return f"concat({', '.join(argumentos)})"
+
+
+def construir_xpath_opcion(texto):
+    """Construye el XPath de una opción de Select2 escapando comillas."""
+    literal = construir_literal_xpath(texto)
+    return f"//li[contains(@class, 'select2-results__option') and text()={literal}]"
+
+
+def escapar_powershell(texto):
+    """Prepara texto para usarse entre comillas simples en PowerShell."""
+    limpio = str(texto).replace("\r", " ").replace("\n", " ")
+    return limpio.replace("'", "''")
+
+
+def construir_script_toast_windows(titulo, mensaje):
+    """Construye el script de PowerShell para mostrar una notificación toast."""
+    titulo_seguro = escapar_powershell(titulo)
+    mensaje_seguro = escapar_powershell(mensaje)
+    return f"""
+    [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] > $null
+    $template = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02)
+    $textNodes = $template.GetElementsByTagName("text")
+    $textNodes.Item(0).AppendChild($template.CreateTextNode('{titulo_seguro}')) > $null
+    $textNodes.Item(1).AppendChild($template.CreateTextNode('{mensaje_seguro}')) > $null
+    $notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('Gestor Judicial')
+    $notification = [Windows.UI.Notifications.ToastNotification]::new($template)
+    $notifier.Show($notification)
+    """
+
+
+def parsear_argumentos(argv=None):
+    """Extrae (despacho, departamento, municipio) desde sys.argv[1:4]."""
+    args = (sys.argv if argv is None else argv)[1:4]
+    despacho = args[0].strip() if len(args) > 0 and args[0] else ""
+    departamento = args[1].strip() if len(args) > 1 and args[1] else ""
+    municipio = args[2].strip() if len(args) > 2 and args[2] else ""
+    return despacho, departamento, municipio
+
+
+def tiene_ubicacion_completa(departamento, municipio):
+    """Indica si departamento y municipio tienen contenido útil."""
+    return bool(departamento and departamento.strip() and municipio and municipio.strip())
+
+
+def crear_opciones_chrome():
+    """Opciones estándar para abrir Chrome mediante Selenium Manager."""
+    return webdriver.ChromeOptions()
 
 
 def buscar_iframe_correcto(driver):
@@ -36,195 +91,194 @@ def buscar_iframe_correcto(driver):
         if driver.find_elements(By.CSS_SELECTOR, elementos_objetivo):
             return True
         iframes = driver.find_elements(By.TAG_NAME, "iframe")
-        for f in iframes:
+        for frame in iframes:
             try:
-                driver.switch_to.frame(f)
+                driver.switch_to.frame(frame)
                 if explorar():
                     return True
                 driver.switch_to.parent_frame()
-            except:
+            except Exception as e:
+                print(f"Advertencia al explorar iframe: {e}")
                 driver.switch_to.parent_frame()
         return False
 
     driver.switch_to.default_content()
     return explorar()
 
+
+def _seleccionar_select2(driver, indice_desplegable, texto_opcion):
+    """Abre un desplegable Select2 por índice (1-based) y elige la opción dada."""
+    xpath_desplegable = f"(//span[contains(@class, 'select2-selection--single')])[{indice_desplegable}]"
+    desplegable = WebDriverWait(driver, 10).until(
+        EC.element_to_be_clickable((By.XPATH, xpath_desplegable))
+    )
+    desplegable.click()
+
+    xpath_opcion = construir_xpath_opcion(texto_opcion)
+    opcion = WebDriverWait(driver, 10).until(
+        EC.element_to_be_clickable((By.XPATH, xpath_opcion))
+    )
+    opcion.click()
+
+
 def ejecutar_busqueda_completa(driver, despacho_a_buscar, departamento, municipio):
     """
     Realiza una secuencia de selecciones:
     1. Scroll hacia la mitad de la página
-    2. Departamento y 3. Municipio: los de config.json ("busqueda_web").
-    4. Despacho: El que se pasa como argumento.
-    5. Clic en BUSCAR
+    2. Departamento y 3. Municipio (si están configurados)
+    4. Despacho judicial y clic en BUSCAR
     """
     print("=" * 60)
-    print("🎯 Ejecutando búsqueda completa de juzgado...")
+    print("Ejecutando búsqueda de juzgado...")
     print("=" * 60)
 
     try:
-        # --- PASO 0: Hacer scroll hacia la mitad de la página ---
-        print("   ⏳ Paso 0: Haciendo scroll hacia la mitad de la página...")
+        print("   Paso 0: Haciendo scroll hacia la mitad de la página...")
         driver.execute_script("window.scrollBy(0, window.innerHeight / 2);")
         time.sleep(1)
-        print("   ✔ Scroll completado.")
+        print("   Scroll completado.")
 
-        # --- PASO 1: Seleccionar Departamento ---
-        print(f"   ⏳ Paso 1: Seleccionando Departamento '{departamento}'...")
-        xpath_desplegable_dpto = "(//span[contains(@class, 'select2-selection--single')])[1]"
-        desplegable_dpto = WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.XPATH, xpath_desplegable_dpto)))
-        desplegable_dpto.click()
+        if not tiene_ubicacion_completa(departamento, municipio):
+            print(f"   AVISO: {MENSAJE_CONFIGURAR_UBICACION}")
+            return False
 
-        xpath_opcion_dpto = f"//li[contains(@class, 'select2-results__option') and text()='{departamento}']"
-        opcion_dpto = WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.XPATH, xpath_opcion_dpto)))
-        opcion_dpto.click()
-        print("   ✔ Departamento seleccionado.")
+        print(f"   Paso 1: Seleccionando Departamento '{departamento}'...")
+        _seleccionar_select2(driver, 1, departamento)
+        print("   Departamento seleccionado.")
         time.sleep(1)
 
-        # --- PASO 2: Seleccionar Municipio ---
-        print(f"   ⏳ Paso 2: Seleccionando Municipio '{municipio}'...")
-        xpath_desplegable_municipio = "(//span[contains(@class, 'select2-selection--single')])[2]"
-        desplegable_municipio = WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.XPATH, xpath_desplegable_municipio)))
-        desplegable_municipio.click()
-
-        xpath_opcion_municipio = f"//li[contains(@class, 'select2-results__option') and text()='{municipio}']"
-        opcion_municipio = WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.XPATH, xpath_opcion_municipio)))
-        opcion_municipio.click()
-        print("   ✔ Municipio seleccionado.")
+        print(f"   Paso 2: Seleccionando Municipio '{municipio}'...")
+        _seleccionar_select2(driver, 2, municipio)
+        print("   Municipio seleccionado.")
         time.sleep(1)
 
-        # --- PASO 3: Seleccionar Despacho Judicial ---
-        print("   ⏳ Paso 3: Seleccionando Despacho Judicial...")
-        xpath_desplegable_despacho = "(//span[contains(@class, 'select2-selection--single')])[5]"
-        desplegable_despacho = WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.XPATH, xpath_desplegable_despacho)))
-        desplegable_despacho.click()
+        print("   Paso 3: Seleccionando Despacho Judicial...")
+        _seleccionar_select2(driver, 5, despacho_a_buscar)
+        print("   Despacho seleccionado.")
 
-        xpath_opcion_despacho = f"//li[contains(@class, 'select2-results__option') and text()='{despacho_a_buscar}']"
-        opcion_despacho = WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.XPATH, xpath_opcion_despacho)))
-        opcion_despacho.click()
-        print("   ✔ Despacho seleccionado.")
-
-        # --- PASO 4: Hacer clic en el botón BUSCAR ---
-        print("   ⏳ Paso 4: Haciendo clic en 'Buscar'...")
-        boton_buscar = WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.ID, "buscar")))
+        print("   Paso 4: Haciendo clic en 'Buscar'...")
+        boton_buscar = WebDriverWait(driver, 10).until(
+            EC.element_to_be_clickable((By.ID, "buscar"))
+        )
         boton_buscar.click()
-        print("   ✔ Clic en 'Buscar' realizado.")
+        print("   Clic en 'Buscar' realizado.")
 
         print("=" * 60)
-        print("✅ Secuencia de búsqueda completada con éxito.")
+        print("Secuencia de búsqueda completada con éxito.")
         print("=" * 60)
-        print("⏰ Esperando que los resultados se carguen en el navegador...")
+        print("Esperando que los resultados se carguen en el navegador...")
         time.sleep(3)
+        return True
 
     except TimeoutException:
-        print("   ❌ ERROR: No se pudo encontrar un elemento en el tiempo esperado.")
+        print("   ERROR: No se pudo encontrar un elemento en el tiempo esperado.")
         raise
     except Exception as e:
-        print(f"   ❌ ERROR inesperado durante la ejecución de la secuencia: {e}")
+        print(f"   ERROR inesperado durante la ejecución de la secuencia: {e}")
         raise
+
 
 def mostrar_notificacion(titulo, mensaje):
-    """Muestra una notificación de escritorio en Windows."""
-    try:
-        ps_script = f"""
-        [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] > $null
-        $template = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02)
-        $textNodes = $template.GetElementsByTagName("text")
-        $textNodes.Item(0).AppendChild($template.CreateTextNode("{titulo}")) > $null
-        $textNodes.Item(1).AppendChild($template.CreateTextNode("{mensaje}")) > $null
-        $notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier("Gestor Judicial")
-        $notification = [Windows.UI.Notifications.ToastNotification]::new($template)
-        $notifier.Show($notification)
-        """
-        subprocess.run(["powershell", "-Command", ps_script], creationflags=subprocess.CREATE_NO_WINDOW)
-    except Exception as e:
-        print(f"No se pudo enviar la notificación: {e}")
+    """Muestra una notificación de escritorio según el sistema operativo."""
+    if sys.platform == "win32":
+        try:
+            ps_script = construir_script_toast_windows(titulo, mensaje)
+            creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+            subprocess.run(
+                ["powershell", "-NoProfile", "-Command", ps_script],
+                creationflags=creationflags,
+                check=False,
+            )
+        except Exception as e:
+            print(f"No se pudo enviar la notificación: {e}")
+        return
+
+    notify_send = shutil.which("notify-send")
+    if notify_send:
+        try:
+            resultado = subprocess.run([notify_send, str(titulo), str(mensaje)], check=False)
+            if resultado.returncode == 0:
+                return
+        except Exception as e:
+            print(f"No se pudo enviar la notificación con notify-send: {e}")
+
+    print(f"{titulo}: {mensaje}")
+
 
 def main():
-    """Función principal para buscar en Rama Judicial."""
-    if len(sys.argv) < 2:
+    """Función principal para buscar en el portal de publicaciones procesales."""
+    despacho_objetivo, departamento, municipio = parsear_argumentos()
+    if not despacho_objetivo:
         print("ERROR: No se proporcionó el nombre del despacho judicial a buscar.")
-        print("Uso: python autonomo.py \"NOMBRE COMPLETO DEL DESPACHO\"")
+        print('Uso: python autonomo.py "NOMBRE COMPLETO DEL DESPACHO" [DEPARTAMENTO] [MUNICIPIO]')
         mostrar_notificacion("Error", "No se especificó despacho a buscar")
         return
 
-    despacho_objetivo = sys.argv[1]
-    
-    # Notificación de inicio
+    ubicacion_completa = tiene_ubicacion_completa(departamento, municipio)
+
     print("\n" + "=" * 60)
-    print("🚀 INICIANDO AUTÓNOMO...")
+    print("INICIANDO AUTÓNOMO...")
     print("=" * 60)
-    mostrar_notificacion("🚀 Autónomo Iniciado", f"Buscando: {despacho_objetivo}")
-    
+    mostrar_notificacion("Autónomo Iniciado", f"Buscando: {despacho_objetivo}")
+
+    if not ubicacion_completa:
+        print(f"ADVERTENCIA: {MENSAJE_CONFIGURAR_UBICACION}")
+        mostrar_notificacion("Configuración incompleta", MENSAJE_CONFIGURAR_UBICACION)
+
     print(f"Bot configurado para buscar el despacho: '{despacho_objetivo}'")
     print("Abriendo navegador con el sitio de búsqueda...")
 
     driver = None
     try:
-        # Detectar versión de Chrome automáticamente
-        chrome_version = get_chrome_version()
-        if chrome_version:
-            print(f"INFO: Detectada versión de Chrome: {chrome_version}")
-            # Crear driver con la versión específica de Chrome detectada
-            driver = uc.Chrome(use_subprocess=True, version_main=chrome_version)
-        else:
-            print("INFO: No se detectó versión de Chrome, usando auto-detección...")
-            driver = uc.Chrome(use_subprocess=True)
-        
+        driver = webdriver.Chrome(options=crear_opciones_chrome())
         driver.maximize_window()
-        
-        url = "https://publicacionesprocesales.ramajudicial.gov.co/"
-        print(f"Navegando a: {url}")
-        driver.get(url)
-        print("✔ Página cargada")
+
+        print(f"Navegando a: {URL_PORTAL}")
+        driver.get(URL_PORTAL)
+        print("Página cargada.")
 
         print("Buscando el iframe correcto...")
         if buscar_iframe_correcto(driver):
-            print("✔ Iframe correcto encontrado.")
-            departamento = sys.argv[2] if len(sys.argv) > 2 else ""
-            municipio = sys.argv[3] if len(sys.argv) > 3 else ""
-            ejecutar_busqueda_completa(driver, despacho_objetivo, departamento, municipio)
+            print("Iframe correcto encontrado.")
+            busqueda_ejecutada = ejecutar_busqueda_completa(
+                driver, despacho_objetivo, departamento, municipio
+            )
         else:
-            print("❌ No se pudo encontrar el iframe interactivo principal.")
+            print("No se pudo encontrar el iframe interactivo principal.")
             mostrar_notificacion("Error", "No se encontró el iframe interactivo")
             driver.quit()
             return
 
-        print("\n" + "=" * 60)
-        print("✅ BÚSQUEDA COMPLETADA")
-        print("=" * 60)
-        print("Los resultados están listos en el navegador.")
-        print("El navegador permanecerá abierto para tu uso.")
-        print("=" * 60)
-        
-        # Enviar notificación
-        mostrar_notificacion("✅ Búsqueda Completada", f"Resultados listos para: {despacho_objetivo}")
-        
-        print("\n✔ Notificación enviada al usuario.")
-        print("✔ Navegador abierto con resultados.")
-        print("✔ El proceso sigue vivo mientras el navegador esté abierto.")
-        print("✔ Cierra el navegador para terminar el proceso.\n")
-        
-        # Esperar a que el usuario cierre el navegador
-        # Verifica si el proceso de Chrome sigue activo
+        if busqueda_ejecutada:
+            print("\n" + "=" * 60)
+            print("BÚSQUEDA COMPLETADA")
+            print("=" * 60)
+            print("Los resultados están listos en el navegador.")
+            print("El navegador permanecerá abierto para tu uso.")
+            print("=" * 60)
+            mostrar_notificacion("Búsqueda Completada", f"Resultados listos para: {despacho_objetivo}")
+        else:
+            print("Portal abierto. Completa departamento y municipio manualmente para buscar.")
+
+        print("\nNavegador abierto. Cierra el navegador para terminar el proceso.\n")
         while True:
             try:
-                # Si el driver está disponible, el navegador sigue abierto
                 driver.window_handles
                 time.sleep(0.5)
             except Exception:
-                # Cuando el navegador se cierra, lanza excepción
-                print("\n✔ Navegador cerrado. Terminando proceso...")
+                print("\nNavegador cerrado. Terminando proceso...")
                 break
-        
+
     except Exception as e:
-        print(f"❌ ERROR CRÍTICO: {e}")
-        mostrar_notificacion("❌ Error en Búsqueda", str(e))
+        print(f"ERROR CRÍTICO: {e}")
+        mostrar_notificacion("Error en Búsqueda", str(e))
     finally:
         if driver:
             try:
                 driver.quit()
-            except:
-                pass
+            except Exception as e:
+                print(f"Advertencia al cerrar el navegador: {e}")
+
 
 if __name__ == "__main__":
     main()
